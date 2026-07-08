@@ -2,7 +2,7 @@
 
 > **Update this file after every meaningful change.**
 
-Last updated: Phase 1 foundation complete (§5–§14)
+Last updated: Prompt gate Cursor rule added (65-prompt-gate.mdc)
 
 ## Phase
 
@@ -47,7 +47,7 @@ Last updated: Phase 1 foundation complete (§5–§14)
 - [x] `docs/ai/` — PROJECT_CONTEXT, collaboration, prompt guide, review, workflow
 
 ### Cursor Rules (§6)
-- [x] 7 rules: project, engine, flutter, docs, testing, review, prompting
+- [x] 8 rules: project, engine, flutter, docs, testing, review, prompting, **prompt gate**
 
 ### Prompt Library (§7)
 - [x] 8 prompts in `.cursor/prompts/`

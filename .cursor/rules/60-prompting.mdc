@@ -29,3 +29,8 @@ Use `.cursor/prompts/` — see `.cursor/prompts/README.md`
 ## Undocumented Work
 
 Stop. Draft RFC or ADR before implementing.
+
+## Enforcement
+
+Every message is validated per `65-prompt-gate.mdc` (Agent + Ask).
+On failure, use the exact refusal format — do not proceed.
