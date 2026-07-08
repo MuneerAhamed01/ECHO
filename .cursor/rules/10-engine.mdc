@@ -1,0 +1,38 @@
+---
+description: Engine package rules — applies when editing echo_engine
+globs: packages/echo_engine/**
+alwaysApply: false
+---
+
+# echo_engine Rules
+
+## This package is PURE DART
+
+- No `import 'package:flutter/...'`
+- No UI concepts (colors, animations, gestures)
+- No storage, analytics, or network calls
+
+## Echo Mechanic
+
+Read `docs/vision/ECHO_MECHANIC.md` before any Echo changes.
+
+- Actions schedule echoes via `EchoQueue`
+- `GameSession` is the only mutation entry point
+- State is immutable — use `copyWith`
+
+## Public API
+
+Export only through `lib/echo_engine.dart`. Internal code in `lib/src/`.
+
+## Tests Required
+
+Every new public method needs a unit test in `test/unit/`.
+
+Run: `melos run test:engine`
+
+## Key Types
+
+- `PlayerAction` — sealed: SwapAction, TapAction
+- `EchoQueue` — immutable pending echoes
+- `GameSession` — apply actions, advance turns
+- `EngineEvent` — ActionApplied, TurnAdvanced, EchoTriggered

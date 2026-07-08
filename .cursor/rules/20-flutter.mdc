@@ -1,0 +1,40 @@
+---
+description: Flutter app rules — applies when editing echo_app
+globs: packages/echo_app/**
+alwaysApply: false
+---
+
+# echo_app Rules
+
+## Presentation Only
+
+- Widgets render state — no game rules in `build()`
+- Controllers bridge `GameSession` → `GameViewState`
+- Use Riverpod providers for state management
+- Use `go_router` for navigation
+
+## Feature Structure
+
+```
+features/<name>/
+  presentation/screens/
+  presentation/widgets/
+  presentation/controllers/
+  application/use_cases/
+```
+
+## Theme
+
+- No hardcoded `Color(0xFF...)` in widgets
+- Use `AppTheme` tokens and `Theme.of(context)`
+
+## State
+
+- `ref.watch` in build methods
+- `ref.read` in callbacks only
+- Dispose engine sessions in `ref.onDispose`
+
+## Dependencies
+
+- May import `package:echo_engine/echo_engine.dart`
+- Never duplicate engine logic in app layer
