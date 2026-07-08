@@ -27,10 +27,12 @@ docs/               Source of truth for humans and AI
 
 ## Read Next (in order)
 
-1. [ECHO_MECHANIC.md](vision/ECHO_MECHANIC.md) — core product mechanic
-2. [CURRENT_STATE.md](state/CURRENT_STATE.md) — what exists right now
-3. [architecture/OVERVIEW.md](architecture/OVERVIEW.md) — layer diagram
-4. [workflow/DEFINITION_OF_DONE.md](workflow/DEFINITION_OF_DONE.md) — when is work complete?
+1. [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md) — one-page project summary
+2. [ECHO_MECHANIC.md](vision/ECHO_MECHANIC.md) — core product mechanic
+3. [CURRENT_STATE.md](state/CURRENT_STATE.md) — what exists right now
+4. [architecture/OVERVIEW.md](architecture/OVERVIEW.md) — layer diagram
+5. [architecture/FOLDER_STRUCTURE.md](architecture/FOLDER_STRUCTURE.md) — repo tree and ownership
+6. [workflow/DEFINITION_OF_DONE.md](workflow/DEFINITION_OF_DONE.md) — when is work complete?
 
 ## Before You Write Code
 
@@ -49,4 +51,4 @@ cd packages/echo_app && flutter run
 
 ## For AI Agents
 
-See [AGENTS.md](../AGENTS.md) at the repo root for hard constraints and prompt standards.
+See [AGENTS.md](../AGENTS.md) and [ai/AI_WORKFLOW.md](ai/AI_WORKFLOW.md).

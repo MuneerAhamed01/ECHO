@@ -20,8 +20,10 @@ scripts:
     description: Run dart analyze in all packages.
 
   test:
-    run: melos exec --fail-fast -- dart test
-    description: Run dart test in all packages (engine runs without Flutter).
+    run: |
+      melos run test:engine
+      melos run test:app
+    description: Run all tests (engine via dart test, app via flutter test).
 
   test:engine:
     run: melos exec --scope=echo_engine -- dart test

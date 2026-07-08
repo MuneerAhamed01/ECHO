@@ -1,8 +1,16 @@
 import 'package:echo_app/app/echo_app.dart';
+import 'package:echo_app/bootstrap/app_bootstrap.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const ProviderScope(child: EchoApp()));
+  final overrides = await AppBootstrap.createOverrides();
+
+  runApp(
+    ProviderScope(
+      overrides: overrides,
+      child: const EchoApp(),
+    ),
+  );
 }

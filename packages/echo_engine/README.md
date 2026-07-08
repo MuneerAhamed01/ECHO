@@ -10,17 +10,20 @@ Pure Dart game engine for the Echo puzzle game.
 
 ## Structure
 
-| Folder | Responsibility |
-|--------|----------------|
-| `core/` | Board primitives (coordinates, grid) |
-| `actions/` | Player intent types |
-| `echo/` | Echo queue, scheduler, config |
-| `rules/` | Match detection, gravity, scoring (future) |
-| `state/` | Immutable game snapshots |
-| `levels/` | Level definitions and objectives |
-| `events/` | Engine domain events |
-| `rng/` | Seeded randomness (future) |
-| `serialization/` | Save/replay JSON (future) |
+| Folder | Responsibility | Status |
+|--------|----------------|--------|
+| `core/` | Board primitives (coordinates, grid) | Scaffolded |
+| `actions/` | Player intent types | Implemented |
+| `echo/` | Echo queue, scheduler, config | Implemented |
+| `rules/` | Match detection, gravity, scoring | Scaffolded |
+| `state/` | Immutable game snapshots | Scaffolded |
+| `levels/` | Level definitions and objectives | Scaffolded |
+| `events/` | Engine domain events | Implemented |
+| `engine/` | GameSession orchestrator | Scaffolded |
+| `rng/` | Seeded randomness | Scaffolded |
+| `serialization/` | Save/replay JSON | Scaffolded |
+
+Every `src/` module has a `README.md`. See [FOLDER_STRUCTURE.md](../../docs/architecture/FOLDER_STRUCTURE.md).
 
 ## Running Tests
 
@@ -34,4 +37,6 @@ dart test
 
 ## Documentation
 
-See `docs/architecture/ENGINE.md` and `docs/vision/ECHO_MECHANIC.md`.
+- [docs/architecture/FOLDER_STRUCTURE.md](../../docs/architecture/FOLDER_STRUCTURE.md)
+- [docs/architecture/ENGINE.md](../../docs/architecture/ENGINE.md)
+- [docs/vision/ECHO_MECHANIC.md](../../docs/vision/ECHO_MECHANIC.md)

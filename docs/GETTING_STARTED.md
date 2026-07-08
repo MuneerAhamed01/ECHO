@@ -29,8 +29,17 @@ melos run test:engine
 # Static analysis
 melos run analyze
 
-# App tests
-melos run test:app
+# All tests (engine + app)
+melos run test
+```
+
+## Code Generation
+
+After changing Freezed or json_serializable models:
+
+```bash
+cd packages/echo_app
+dart run build_runner build
 ```
 
 ## Run the App
@@ -39,6 +48,31 @@ melos run test:app
 cd packages/echo_app
 flutter run
 ```
+
+Default startup uses **dev** environment with Firebase disabled and NoOp analytics/crashlytics.
+
+### Environment flags
+
+| Flag | Values | Default |
+|------|--------|---------|
+| `APP_ENV` | `dev`, `staging`, `prod` | `dev` |
+| `ENABLE_FIREBASE` | `true`, `false` | `false` |
+| `APP_NAME` | string | `Echo Puzzle` |
+| `APP_VERSION` | string | `0.1.0` |
+
+```bash
+flutter run --dart-define=APP_ENV=staging --dart-define=ENABLE_FIREBASE=true
+```
+
+Firebase is only activated when `ENABLE_FIREBASE=true` **and** `APP_ENV` is `staging` or `prod`.
+
+## Firebase Setup (before production telemetry)
+
+1. Create a Firebase project in the [Firebase Console](https://console.firebase.google.com/).
+2. Install FlutterFire CLI: `dart pub global activate flutterfire_cli`
+3. From `packages/echo_app`: `flutterfire configure`
+4. Replace the placeholder `lib/firebase/firebase_options.dart` with the generated file.
+5. Run with `--dart-define=APP_ENV=staging --dart-define=ENABLE_FIREBASE=true`.
 
 You should see the Home screen with "Foundation Ready" and a button to play Level 1.
 

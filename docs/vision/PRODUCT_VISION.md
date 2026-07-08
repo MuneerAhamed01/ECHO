@@ -19,13 +19,13 @@ Players solve puzzle boards while managing the **Echo** — a delayed replay of 
 - Fair difficulty curve with Echo as the differentiator
 - Offline-first gameplay
 
-## MVP Scope (Month 1)
+## Business & Metrics
 
-- [x] Foundation: monorepo, engine boundary, docs, CI
-- [ ] Engine: board, match rules, Echo scheduler
-- [ ] App: game board UI, level select, basic progression
-- [ ] One playable vertical slice end-to-end
+- [Business Goals](BUSINESS_GOALS.md) — what we are building toward
+- [Success Metrics](SUCCESS_METRICS.md) — how we measure progress
+- [MVP Scope](MVP_SCOPE.md) — what ships in v1
+- [Roadmap](ROADMAP.md) — phased delivery plan
 
-## Long-Term
+## Core Mechanic
 
-Achievements, cloud save, daily challenges, leaderboards, live events, community levels — all designed in from foundation (see FUTURE_CAPABILITIES.md).
+See [ECHO_MECHANIC.md](ECHO_MECHANIC.md) for the canonical Echo specification.

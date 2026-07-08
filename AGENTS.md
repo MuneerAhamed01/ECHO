@@ -20,9 +20,22 @@ Premium Flutter puzzle game with the **Echo** mechanic: player moves replay afte
 
 1. This file (AGENTS.md)
 2. `docs/00-START-HERE.md`
-3. `docs/vision/ECHO_MECHANIC.md`
-4. `docs/state/CURRENT_STATE.md`
-5. Relevant feature RFC or folder doc
+3. `docs/ai/PROJECT_CONTEXT.md` — consolidated AI context
+4. `docs/vision/ECHO_MECHANIC.md`
+5. `docs/state/CURRENT_STATE.md`
+6. Relevant feature RFC or folder doc
+
+## AI Knowledge Base
+
+Full AI docs in `docs/ai/`:
+
+| Doc | Purpose |
+|-----|---------|
+| [PROJECT_CONTEXT.md](docs/ai/PROJECT_CONTEXT.md) | Project summary and key files |
+| [AI_COLLABORATION.md](docs/ai/AI_COLLABORATION.md) | How to work with AI |
+| [AI_PROMPT_GUIDE.md](docs/ai/AI_PROMPT_GUIDE.md) | Prompt templates and examples |
+| [AI_REVIEW_CHECKLIST.md](docs/ai/AI_REVIEW_CHECKLIST.md) | Pre-merge review |
+| [AI_WORKFLOW.md](docs/ai/AI_WORKFLOW.md) | End-to-end dev loop |
 
 ## Monorepo Map
 

@@ -36,6 +36,7 @@ flutter run
 | Doc | Purpose |
 |-----|---------|
 | [AGENTS.md](AGENTS.md) | AI agent onboarding |
+| [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md) | One-page project summary |
 | [docs/INDEX.md](docs/INDEX.md) | Full documentation map |
 | [docs/state/CURRENT_STATE.md](docs/state/CURRENT_STATE.md) | What exists right now |
 | [docs/workflow/DEFINITION_OF_DONE.md](docs/workflow/DEFINITION_OF_DONE.md) | Feature completion checklist |
