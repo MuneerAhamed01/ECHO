@@ -2,11 +2,11 @@
 
 > **Update this file after every meaningful change.**
 
-Last updated: Prompt gate Cursor rule added (65-prompt-gate.mdc)
+Last updated: MVP feature RFCs complete (2026-07-09)
 
 ## Phase
 
-**Foundation Phase** — complete. Ready for **Engine Phase** (Phase 2).
+**Engine Phase** — Foundation complete. MVP feature references ready for review.
 
 ## What Exists
 
@@ -73,17 +73,24 @@ Last updated: Prompt gate Cursor rule added (65-prompt-gate.mdc)
 ### Definition of Done (§15)
 - [x] `docs/workflow/DEFINITION_OF_DONE.md`
 
+### MVP Feature References (§16) — NEW
+- [x] ADR-0003: Echo on board behavior (skip illegal, no chains)
+- [x] 11 feature RFCs at status **Ready** — see [features/README.md](features/README.md)
+- [x] LEVEL_SCHEMA.md, PROGRESS_SCHEMA.md
+- [x] ECHO_MECHANIC.md open questions resolved
+
 ## What Does NOT Exist Yet
 
-- [ ] Game board grid and pieces
-- [ ] Match detection / puzzle rules
-- [ ] Board rendering UI
-- [ ] Level select with real levels
-- [ ] Game save schema (Hive ready)
+- [ ] Game board grid and pieces (RFC ready)
+- [ ] Match detection / puzzle rules (RFC ready)
+- [ ] Board rendering UI (RFC ready)
+- [ ] Level select with real levels (RFC ready)
+- [ ] Game save schema implementation (RFC ready; schema defined)
 - [ ] riverpod_generator
-- [ ] Echo replay applying to board
+- [ ] Echo replay applying to board (RFC ready)
 - [ ] Production Firebase (`flutterfire configure`)
 - [ ] Real brand assets (fonts, icons, audio)
+- [ ] 10 level JSON files (schema defined, content not created)
 
 ## Dependencies
 
@@ -108,9 +115,12 @@ cd packages/echo_app && flutter run
 
 ## Next Up (Engine Phase)
 
-1. Board grid model in engine — [board-grid RFC](features/board-grid/RFC.md)
-2. Match-3 rules pipeline
-3. Game board widget
-4. Echo visual indicator in UI
+Review RFCs in order (see [sprints/CURRENT_SPRINT.md](sprints/CURRENT_SPRINT.md)), then implement:
+
+1. Board grid — [board-grid RFC](features/board-grid/RFC.md)
+2. Seeded RNG — [seeded-rng RFC](features/seeded-rng/RFC.md)
+3. Match rules pipeline — [match-rules RFC](features/match-rules/RFC.md)
+4. Echo board integration — [echo-board-integration RFC](features/echo-board-integration/RFC.md)
+5. Levels + objectives — [levels-and-objectives RFC](features/levels-and-objectives/RFC.md)
 
 See [backlog/MVP.md](backlog/MVP.md) and [vision/ROADMAP.md](vision/ROADMAP.md).

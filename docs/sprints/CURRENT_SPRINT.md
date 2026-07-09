@@ -1,25 +1,36 @@
-# Current Sprint — Foundation Phase
+# Current Sprint — Engine Phase
 
 ## Goal
 
-Establish production-ready project foundation.
+Complete MVP feature RFCs and begin engine implementation (board grid first).
 
-## Tasks
+## RFC Review Checklist
 
-- [x] Melos monorepo setup
-- [x] echo_engine package with Echo skeleton
-- [x] echo_app package with navigation + Riverpod
-- [x] Documentation skeleton
-- [x] AI rules and AGENTS.md
-- [x] CI workflow
-- [x] Flutter foundation (Freezed, Hive, Firebase ports, logger, env config)
-- [x] Project structure (scaffolded folders, READMEs, FOLDER_STRUCTURE.md)
-- [x] Documentation system (vision, architecture, workflow docs complete)
-- [x] AI knowledge base, Cursor rules (7), prompt library (8)
-- [x] Templates, coding standards, design system, backlog, assets
+Review in dependency order. Mark approved RFCs before implementation.
+
+- [x] ADR-0003 — Echo on board behavior
+- [ ] [board-grid](../features/board-grid/RFC.md)
+- [ ] [seeded-rng](../features/seeded-rng/RFC.md)
+- [ ] [match-rules](../features/match-rules/RFC.md)
+- [ ] [echo-board-integration](../features/echo-board-integration/RFC.md)
+- [ ] [levels-and-objectives](../features/levels-and-objectives/RFC.md)
+- [ ] [progress-persistence](../features/progress-persistence/RFC.md)
+- [ ] [level-select](../features/level-select/RFC.md)
+- [ ] [game-board-ui](../features/game-board-ui/RFC.md)
+- [ ] [echo-indicator-ui](../features/echo-indicator-ui/RFC.md)
+- [ ] [match-animations](../features/match-animations/RFC.md) (P1)
+- [ ] [settings-sound](../features/settings-sound/RFC.md) (P1)
+
+## Implementation Tasks (after RFC approval)
+
 - [ ] Board grid in engine
-- [ ] First vertical slice: tap → echo fires → UI shows event
+- [ ] Seeded RNG + board generator
+- [ ] Match rules pipeline
+- [ ] Echo board integration
+- [ ] Levels + JSON loader + 10 level files
+- [ ] First vertical slice: swap → match → echo fires → UI shows board
 
 ## Notes
 
 Solo developer, AI-assisted. Documentation-first.
+All MVP RFCs written 2026-07-09 — ready for review.

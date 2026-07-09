@@ -32,24 +32,27 @@ Key types (in `echo_engine`):
 |-------|------|
 | `ActionApplied` | Player action processed |
 | `TurnAdvanced` | Turn counter incremented |
-| `EchoTriggered` | Scheduled echo replays |
+| `EchoTriggered` | Scheduled echo replays successfully |
+| `EchoSkipped` | Echo replay skipped (illegal on current board) |
 
 ## UI Responsibility
 
 Flutter listens to `EngineEvent` and animates. UI never decides when Echo fires.
 
-## Open Questions (resolve via ADR)
+## Board Replay Behavior
 
-- [ ] Can Echo actions be blocked by new board state?
-- [ ] Do Echo replays also schedule new Echoes (chain)?
-- [ ] What happens if an Echo action is illegal on replay?
+Resolved by [ADR-0003](../decisions/0003-echo-on-board-behavior.md):
+
+- [x] Can Echo actions be blocked by new board state? **Yes** — illegal replays are skipped
+- [x] Do Echo replays also schedule new Echoes (chain)? **No** in MVP
+- [x] What happens if an Echo action is illegal on replay? **Silent skip** + `EchoSkipped` event
 
 ## Worked Example
 
 ```
-Turn 0: Player taps (0,0) → scheduled echo at turn 3
-Turn 1: Player taps (1,1) → scheduled echo at turn 4
+Turn 0: Player swaps (0,0)↔(0,1) → scheduled echo at turn 3
+Turn 1: Player swaps (2,2)↔(2,3) → scheduled echo at turn 4
 Turn 2: (no echo)
-Turn 3: Echo replays tap (0,0)
-Turn 4: Echo replays tap (1,1)
+Turn 3: Echo replays swap (0,0)↔(0,1) — or skips if illegal
+Turn 4: Echo replays swap (2,2)↔(2,3)
 ```

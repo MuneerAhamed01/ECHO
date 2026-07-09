@@ -6,6 +6,7 @@ Architecture Decision Records (ADRs).
 |-----|-------|
 | [0001-melos-monorepo.md](0001-melos-monorepo.md) | Melos monorepo with pure Dart engine |
 | [0002-flutter-infrastructure.md](0002-flutter-infrastructure.md) | Flutter infrastructure stack |
+| [0003-echo-on-board-behavior.md](0003-echo-on-board-behavior.md) | Echo replay behavior on board (skip illegal, no chains) |
 
 ## When to write an ADR
 
