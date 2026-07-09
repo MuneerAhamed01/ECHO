@@ -106,15 +106,15 @@ class CellViewModel {
 
 ## Acceptance Criteria
 
-- [ ] Board renders all cells with correct colors from engine state
-- [ ] Swap gesture submits `SwapAction` only for adjacent cells
-- [ ] Invalid swaps show no board change (engine rejects)
-- [ ] HUD shows score, moves remaining, star thresholds
-- [ ] Win/lose overlay appears when `phase` changes
-- [ ] No match detection or game rules in widgets
-- [ ] Theme tokens only (`EchoTheme`, `AppColors`) — no hardcoded colors
-- [ ] Widget test: board renders 8×8 grid from mock state
-- [ ] `melos run test` passes
+- [x] Board renders all cells with correct colors from engine state
+- [x] Swap gesture submits `SwapAction` only for adjacent cells
+- [x] Invalid swaps show no board change (engine rejects)
+- [x] HUD shows score, moves remaining, star thresholds
+- [x] Win/lose overlay appears when `phase` changes
+- [x] No match detection or game rules in widgets
+- [x] Theme tokens only (`EchoTheme`, `AppColors`) — no hardcoded colors
+- [x] Widget test: board renders 8×8 grid from mock state
+- [x] `melos run test` passes
 
 ## Out of Scope
 

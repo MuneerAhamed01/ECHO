@@ -10,7 +10,7 @@ Copy [_template/RFC.md](_template/RFC.md) when starting a new feature.
 
 | Feature | Layer | Priority | Status | RFC |
 |---------|-------|----------|--------|-----|
-| Board grid | engine | P0 | Ready | [board-grid/RFC.md](board-grid/RFC.md) |
+| Board grid | engine | P0 | Shipped | [board-grid/RFC.md](board-grid/RFC.md) |
 | Seeded RNG | engine | P0 | Ready | [seeded-rng/RFC.md](seeded-rng/RFC.md) |
 | Match rules | engine | P0 | Ready | [match-rules/RFC.md](match-rules/RFC.md) |
 | Echo board integration | engine | P0 | Ready | [echo-board-integration/RFC.md](echo-board-integration/RFC.md) |

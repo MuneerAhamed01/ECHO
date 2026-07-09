@@ -67,13 +67,13 @@ Uses existing `StoragePort.readBool` / `writeBool`.
 
 ## Acceptance Criteria
 
-- [ ] Settings screen shows sound on/off toggle
-- [ ] Preference persists across app restart
-- [ ] `AudioPort` respects enabled flag (stub OK without real audio files)
-- [ ] Default: sound enabled
-- [ ] Unit test: settings controller load/save
-- [ ] Widget test: toggle renders and updates state
-- [ ] `melos run test` passes
+- [x] Settings screen shows sound on/off toggle
+- [x] Preference persists across app restart
+- [x] `AudioPort` respects enabled flag (stub OK without real audio files)
+- [x] Default: sound enabled
+- [x] Unit test: settings controller load/save
+- [x] Widget test: toggle renders and updates state
+- [x] `melos run test` passes
 
 ## Out of Scope
 

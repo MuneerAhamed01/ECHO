@@ -13,11 +13,11 @@ Package: `packages/echo_engine`
 
 | Module | Responsibility | Status | RFC |
 |--------|----------------|--------|-----|
-| `core/` | Coordinates, board, pieces | Planned | [board-grid](../features/board-grid/RFC.md) |
+| `core/` | Coordinates, board, pieces | Implemented | [board-grid](../features/board-grid/RFC.md) |
 | `actions/` | PlayerAction sealed hierarchy | Implemented | — |
 | `echo/` | EchoQueue, EchoConfig | Implemented | [echo-board-integration](../features/echo-board-integration/RFC.md) |
 | `rules/` | Match detection, gravity, refill | Planned | [match-rules](../features/match-rules/RFC.md) |
-| `state/` | GameState snapshots | Planned | [board-grid](../features/board-grid/RFC.md) |
+| `state/` | GameState snapshots | Partial | [board-grid](../features/board-grid/RFC.md) |
 | `levels/` | LevelDefinition, objectives | Planned | [levels-and-objectives](../features/levels-and-objectives/RFC.md) |
 | `events/` | EngineEvent types | Partial | + `EchoSkipped` in echo-board RFC |
 | `engine/` | GameSession orchestrator | Partial | [echo-board-integration](../features/echo-board-integration/RFC.md) |

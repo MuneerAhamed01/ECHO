@@ -1,7 +1,9 @@
 import '../actions/player_action.dart';
+import '../core/board.dart';
 import '../echo/echo_queue.dart';
 import '../events/engine_event.dart';
 import '../levels/level_definition.dart';
+import '../state/game_phase.dart';
 import '../state/game_state.dart';
 
 /// Authoritative game simulation. All mutations go through this class.
@@ -15,6 +17,10 @@ class GameSession {
         turn: 0,
         echoQueue: const EchoQueue(),
         echoConfig: level.echoConfig,
+        board: Board.empty(rows: level.rows, cols: level.cols),
+        score: 0,
+        movesRemaining: level.moveLimit,
+        phase: GamePhase.playing,
       ),
     );
   }

@@ -85,13 +85,13 @@ class BoardGenerator {
 
 ## Acceptance Criteria
 
-- [ ] `RandomSource` interface with `SeededRandom` implementation
-- [ ] `BoardGenerator.generateInitial` produces board with no 3-in-a-row (horizontal or vertical)
-- [ ] `BoardGenerator.refill` fills empty cells with random colors from available set
-- [ ] Same seed + same refill calls → identical board state
-- [ ] Exported from `echo_engine.dart`
-- [ ] Unit tests prove determinism across 100 refill operations
-- [ ] Zero Flutter imports
+- [x] `RandomSource` interface with `SeededRandom` implementation
+- [x] `BoardGenerator.generateInitial` produces board with no 3-in-a-row (horizontal or vertical)
+- [x] `BoardGenerator.refill` fills empty cells with random colors from available set
+- [x] Same seed + same refill calls → identical board state
+- [x] Exported from `echo_engine.dart`
+- [x] Unit tests prove determinism across 100 refill operations
+- [x] Zero Flutter imports
 
 ## Out of Scope
 

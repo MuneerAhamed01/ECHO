@@ -1,16 +1,16 @@
 # state/
 
 **Owner:** Engine / game logic  
-**Status:** Scaffolded
+**Status:** Partial (board fields implemented)
 
 ## Purpose
 
 Immutable game snapshots representing board truth at a point in time.
 
-## May contain
+## Contains
 
-- `GameState` and related value objects
-- `copyWith` transitions
+- `GameState` — level, turn, echo queue, board, score, moves, phase
+- `GamePhase` — playing, won, lost
 
 ## Must NOT contain
 
@@ -19,4 +19,5 @@ Immutable game snapshots representing board truth at a point in time.
 
 ## See also
 
+- [docs/features/board-grid/RFC.md](../../../../docs/features/board-grid/RFC.md)
 - [docs/architecture/ENGINE.md](../../../../docs/architecture/ENGINE.md)

@@ -1,15 +1,23 @@
 # core/
 
 **Owner:** Engine / game logic  
-**Status:** Scaffolded
+**Status:** Implemented (board grid)
 
 ## Purpose
 
-Board primitives: coordinates, grid cells, and low-level spatial types.
+Board primitives: coordinates, grid cells, pieces, and the immutable board model.
+
+## Contains
+
+- `Coordinate` — grid position
+- `PieceColor` — candy color enum (5 default + orange)
+- `Piece` — colored candy
+- `Cell` — optional piece holder
+- `Board` — immutable rows × cols grid
 
 ## May contain
 
-- `Coordinate`, grid dimensions, cell identifiers
+- Grid dimensions, cell identifiers
 
 ## Must NOT contain
 
@@ -18,4 +26,5 @@ Board primitives: coordinates, grid cells, and low-level spatial types.
 
 ## See also
 
+- [docs/features/board-grid/RFC.md](../../../../docs/features/board-grid/RFC.md)
 - [docs/architecture/ENGINE.md](../../../../docs/architecture/ENGINE.md)

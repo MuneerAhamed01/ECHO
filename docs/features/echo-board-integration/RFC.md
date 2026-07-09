@@ -20,22 +20,27 @@ As a player, I want my past moves to replay on the board after N turns so that I
 - [match-rules](../match-rules/RFC.md)
 - Blocks: [game-board-ui](../game-board-ui/RFC.md), [echo-indicator-ui](../echo-indicator-ui/RFC.md)
 
+
+
 ## Engine Impact
 
 - [x] Engine changes required
 
+
+
 ### `GameSession` changes (`packages/echo_engine/lib/src/engine/game_session.dart`)
 
-1. **`apply(PlayerAction)`** — player path:
-   - Validate action via rules pipeline
-   - If valid: mutate board, run `resolveBoard`, decrement `movesRemaining`, schedule echo
-   - Emit `ActionApplied`, increment turn, drain echoes, emit `TurnAdvanced`
+1. `apply(PlayerAction)` — player path:
+  - Validate action via rules pipeline
+  - If valid: mutate board, run `resolveBoard`, decrement `movesRemaining`, schedule echo
+  - Emit `ActionApplied`, increment turn, drain echoes, emit `TurnAdvanced`
+2. `_processEchoesForCurrentTurn()` — echo path:
+  - For each due echo: attempt same `PlayerAction` on current board
+  - If valid: mutate board, run `resolveBoard`, emit `EchoTriggered`
+  - If invalid: emit `EchoSkipped` (per ADR-0003)
+  - **Do not** schedule new echo; **do not** consume player move
 
-2. **`_processEchoesForCurrentTurn()`** — echo path:
-   - For each due echo: attempt same `PlayerAction` on current board
-   - If valid: mutate board, run `resolveBoard`, emit `EchoTriggered`
-   - If invalid: emit `EchoSkipped` (per ADR-0003)
-   - **Do not** schedule new echo; **do not** consume player move
+
 
 ### New event (`packages/echo_engine/lib/src/events/engine_event.dart`)
 
@@ -61,6 +66,8 @@ enum EchoSkipReason {
 }
 ```
 
+
+
 ### Sequence: full turn with echo
 
 ```mermaid
@@ -85,32 +92,46 @@ sequenceDiagram
   GS-->>Player: TurnAdvanced
 ```
 
+
+
+
+
 ## UI Impact
 
 - [echo-indicator-ui](../echo-indicator-ui/RFC.md) listens for `EchoTriggered` and `EchoSkipped`
+
+
 
 ## Data / Storage
 
 - None
 
+
+
 ## Analytics Events
 
-| Event | When |
-|-------|------|
+
+| Event            | When                          |
+| ---------------- | ----------------------------- |
 | `echo_triggered` | Echo replay succeeds (future) |
-| `echo_skipped` | Echo replay skipped (future) |
+| `echo_skipped`   | Echo replay skipped (future)  |
+
+
+
 
 ## Acceptance Criteria
 
-- [ ] Player `apply()` runs full rules pipeline and schedules echo
-- [ ] Echo replay uses same rules pipeline as player actions
-- [ ] Illegal echo replays emit `EchoSkipped`; board unchanged for that echo
-- [ ] Echo replays do **not** call `EchoQueue.schedule()`
-- [ ] Echo replays do **not** decrement `movesRemaining`
-- [ ] `EchoTriggered` emitted on successful replay
-- [ ] Integration test: swap → wait N turns → echo mutates board correctly
-- [ ] Integration test: board change makes echo illegal → `EchoSkipped`
-- [ ] `melos run test:engine` passes
+- [x] Player `apply()` runs full rules pipeline and schedules echo
+- [x] Echo replay uses same rules pipeline as player actions
+- [x] Illegal echo replays emit `EchoSkipped`; board unchanged for that echo
+- [x] Echo replays do **not** call `EchoQueue.schedule()`
+- [x] Echo replays do **not** decrement `movesRemaining`
+- [x] `EchoTriggered` emitted on successful replay
+- [x] Integration test: swap → wait N turns → echo mutates board correctly
+- [x] Integration test: board change makes echo illegal → `EchoSkipped`
+- [x] `melos run test:engine` passes
+
+
 
 ## Out of Scope
 
@@ -118,6 +139,8 @@ sequenceDiagram
 - Forced/teleport echoes
 - Multiple echoes on same turn ordering beyond FIFO queue order
 - UI animation of echo replay
+
+
 
 ## Test Plan
 
@@ -130,12 +153,16 @@ sequenceDiagram
 - **Widget tests:** None
 - **Manual QA:** After [game-board-ui](../game-board-ui/RFC.md) — verify echo visible on board
 
+
+
 ## Doc Updates Required
 
 - `docs/state/CURRENT_STATE.md`
 - `docs/vision/ECHO_MECHANIC.md` (event table already updated)
 - `docs/architecture/ENGINE.md`
 - RFC → Shipped when complete
+
+
 
 ## Feature Prompt (for implementation)
 
@@ -147,3 +174,4 @@ Do NOT: Flutter imports; echo chains; UI changes
 Acceptance: Echo integration tests pass; EchoSkipped event exists; no move consumption on echo
 Docs: CURRENT_STATE.md, ENGINE.md, RFC → Shipped
 ```
+

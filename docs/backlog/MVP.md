@@ -4,7 +4,7 @@ P0/P1 items required for [MVP_SCOPE.md](../vision/MVP_SCOPE.md).
 
 ## P0 — Engine
 
-- [ ] Board grid model → [board-grid RFC](../features/board-grid/RFC.md)
+- [x] Board grid model → [board-grid RFC](../features/board-grid/RFC.md)
 - [ ] Seeded RNG → [seeded-rng RFC](../features/seeded-rng/RFC.md)
 - [ ] Match detection (3+ horizontal/vertical) → [match-rules RFC](../features/match-rules/RFC.md)
 - [ ] Gravity, cascades, refill → [match-rules RFC](../features/match-rules/RFC.md)

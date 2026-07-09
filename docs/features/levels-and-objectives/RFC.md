@@ -106,17 +106,17 @@ Schema: [LEVEL_SCHEMA.md](LEVEL_SCHEMA.md)
 
 ## Acceptance Criteria
 
-- [ ] `LevelDefinition` includes grid, moves, stars, seed, colors
-- [ ] `LevelLoader` parses valid JSON per [LEVEL_SCHEMA.md](LEVEL_SCHEMA.md)
-- [ ] `LevelValidator` rejects invalid JSON (bad dimensions, descending thresholds)
-- [ ] `GameSession.start()` creates playable board from level definition
-- [ ] Win when `score >= starThresholds[0]` before moves exhausted
-- [ ] Lose when `movesRemaining == 0` and score below 1-star threshold
-- [ ] `starsForScore` returns 0–3 correctly
-- [ ] No further moves accepted after win/lose
-- [ ] 10 level JSON files created in assets (content design, not code)
-- [ ] Unit tests for loader, validator, objective evaluator
-- [ ] `melos run test:engine` passes
+- [x] `LevelDefinition` includes grid, moves, stars, seed, colors
+- [x] `LevelLoader` parses valid JSON per [LEVEL_SCHEMA.md](LEVEL_SCHEMA.md)
+- [x] `LevelValidator` rejects invalid JSON (bad dimensions, descending thresholds)
+- [x] `GameSession.start()` creates playable board from level definition
+- [x] Win when `score >= starThresholds[0]` before moves exhausted
+- [x] Lose when `movesRemaining == 0` and score below 1-star threshold
+- [x] `starsForScore` returns 0–3 correctly
+- [x] No further moves accepted after win/lose
+- [x] 10 level JSON files created in assets (content design, not code)
+- [x] Unit tests for loader, validator, objective evaluator
+- [x] `melos run test:engine` passes
 
 ## Out of Scope
 

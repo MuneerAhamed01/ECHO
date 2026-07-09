@@ -57,14 +57,14 @@ Storage key: `game_progress`
 
 ## Acceptance Criteria
 
-- [ ] `GameProgress` Freezed model with JSON serialization
-- [ ] Default progress on first launch: level 1 unlocked only
-- [ ] Completing level N unlocks level N+1
-- [ ] Stars and best score updated only if improved
-- [ ] Progress survives app restart (Hive)
-- [ ] `LoadProgressUseCase` and `SaveProgressUseCase` unit tested with `InMemoryStorage`
-- [ ] `GameController` saves progress on win
-- [ ] `melos run test` passes
+- [x] `GameProgress` Freezed model with JSON serialization
+- [x] Default progress on first launch: level 1 unlocked only
+- [x] Completing level N unlocks level N+1
+- [x] Stars and best score updated only if improved
+- [x] Progress survives app restart (Hive)
+- [x] `LoadProgressUseCase` and `SaveProgressUseCase` unit tested with `InMemoryStorage`
+- [x] `GameController` saves progress on win
+- [x] `melos run test` passes
 
 ## Out of Scope
 

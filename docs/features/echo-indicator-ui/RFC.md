@@ -65,13 +65,13 @@ As a player, I want to see pending echoes and when an echo replays so that I can
 
 ## Acceptance Criteria
 
-- [ ] Pending echo count visible during gameplay
-- [ ] `EchoTriggered` causes visible highlight on affected cells
-- [ ] `EchoSkipped` does not show error dialog (subtle indicator only)
-- [ ] Uses `EchoTheme` tokens (`echo`, `echoGlow`, durations)
-- [ ] No echo timing logic in widgets — reads `EngineEvent` only
-- [ ] Widget test: indicator shows correct pending count
-- [ ] `melos run test` passes
+- [x] Pending echo count visible during gameplay
+- [x] `EchoTriggered` causes visible highlight on affected cells
+- [x] `EchoSkipped` does not show error dialog (subtle indicator only)
+- [x] Uses `EchoTheme` tokens (`echo`, `echoGlow`, durations)
+- [x] No echo timing logic in widgets — reads `EngineEvent` only
+- [x] Widget test: indicator shows correct pending count
+- [x] `melos run test` passes
 
 ## Out of Scope
 

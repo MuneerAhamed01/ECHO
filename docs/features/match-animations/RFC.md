@@ -59,15 +59,15 @@ As a player, I want smooth animations when pieces swap, clear, and fall so that 
 
 ## Acceptance Criteria
 
-- [ ] Swap animates piece exchange before/at state update
-- [ ] Matched cells play clear animation (scale down + fade)
-- [ ] Pieces animate falling to new positions
-- [ ] New pieces animate in from top of column
-- [ ] Echo replay uses distinct timing (slightly slower or glow per echo RFC)
-- [ ] Uses `EchoTheme` duration tokens only
-- [ ] No hardcoded colors
-- [ ] No jank on 8×8 board in profile mode (manual check)
-- [ ] `melos run test` passes (widget tests may pump animations)
+- [x] Swap animates piece exchange before/at state update
+- [x] Matched cells play clear animation (scale down + fade)
+- [x] Pieces animate falling to new positions
+- [x] New pieces animate in from top of column
+- [x] Echo replay uses distinct timing (slightly slower or glow per echo RFC)
+- [x] Uses `EchoTheme` duration tokens only
+- [x] No hardcoded colors
+- [x] No jank on 8×8 board in profile mode (manual check)
+- [x] `melos run test` passes (widget tests may pump animations)
 
 ## Out of Scope
 

@@ -112,16 +112,16 @@ class RulesResult {
 
 ## Acceptance Criteria
 
-- [ ] `findMatches` detects horizontal and vertical runs of 3+
-- [ ] Overlapping matches (L-shape, T-shape) merge into single clear set
-- [ ] `resolveBoard` loops until no matches remain (cascade)
-- [ ] Invalid swaps rejected without consuming `movesRemaining`
-- [ ] Valid swaps consume one move and update score
-- [ ] Gravity moves pieces down column-by-column
-- [ ] Refill uses injected `RandomSource` (deterministic)
-- [ ] `TapAction` returns rejection in MVP
-- [ ] Integration test: known board → swap → expected final state
-- [ ] `melos run test:engine` passes
+- [x] `findMatches` detects horizontal and vertical runs of 3+
+- [x] Overlapping matches (L-shape, T-shape) merge into single clear set
+- [x] `resolveBoard` loops until no matches remain (cascade)
+- [x] Invalid swaps rejected without consuming `movesRemaining`
+- [x] Valid swaps consume one move and update score
+- [x] Gravity moves pieces down column-by-column
+- [x] Refill uses injected `RandomSource` (deterministic)
+- [x] `TapAction` returns rejection in MVP
+- [x] Integration test: known board → swap → expected final state
+- [x] `melos run test:engine` passes
 
 ## Out of Scope
 

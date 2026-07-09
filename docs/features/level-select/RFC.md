@@ -76,15 +76,15 @@ level_select/
 
 ## Acceptance Criteria
 
-- [ ] `/levels` route shows grid of 10 levels
-- [ ] Level 1 unlocked on first launch; others locked
-- [ ] Completed levels show correct star count (0–3)
-- [ ] Locked levels are not tappable
-- [ ] Tapping unlocked level starts game at `/play/:levelId`
-- [ ] Home screen links to level select (not hardcoded level 1)
-- [ ] Uses theme tokens only (no hardcoded colors)
-- [ ] Widget test: level select renders 10 tiles
-- [ ] `melos run test` passes
+- [x] `/levels` route shows grid of 10 levels
+- [x] Level 1 unlocked on first launch; others locked
+- [x] Completed levels show correct star count (0–3)
+- [x] Locked levels are not tappable
+- [x] Tapping unlocked level starts game at `/play/:levelId`
+- [x] Home screen links to level select (not hardcoded level 1)
+- [x] Uses theme tokens only (no hardcoded colors)
+- [x] Widget test: level select renders 10 tiles
+- [x] `melos run test` passes
 
 ## Out of Scope
 

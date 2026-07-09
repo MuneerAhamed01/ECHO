@@ -2,11 +2,11 @@
 
 > **Update this file after every meaningful change.**
 
-Last updated: MVP feature RFCs complete (2026-07-09)
+Last updated: Board grid implemented (2026-07-09)
 
 ## Phase
 
-**Engine Phase** — Foundation complete. MVP feature references ready for review.
+**Engine Phase** — Board grid shipped. Next: seeded RNG.
 
 ## What Exists
 
@@ -19,11 +19,13 @@ Last updated: MVP feature RFCs complete (2026-07-09)
 ### echo_engine (Pure Dart)
 - [x] Package boundary — no Flutter dependency
 - [x] `Coordinate`, `PlayerAction` (Swap, Tap)
+- [x] `PieceColor`, `Piece`, `Cell`, `Board` — immutable board grid
+- [x] `GamePhase`, extended `GameState` (board, score, moves, phase)
+- [x] `LevelDefinition` with grid dimensions + move limit (stub)
 - [x] `EchoConfig`, `EchoQueue`, `ScheduledEcho`
-- [x] `GameState`, `LevelDefinition`
 - [x] `EngineEvent` (ActionApplied, TurnAdvanced, EchoTriggered)
-- [x] `GameSession` — apply actions, schedule echoes, drain on turn
-- [x] Unit tests for Echo scheduling and GameSession
+- [x] `GameSession` — apply actions, schedule echoes, drain on turn; initializes empty board
+- [x] Unit tests for Echo scheduling, GameSession, and Board
 - [x] Scaffolded modules: `rules/`, `rng/`, `serialization/`
 - [x] Per-module READMEs in all `src/` folders
 
@@ -81,7 +83,7 @@ Last updated: MVP feature RFCs complete (2026-07-09)
 
 ## What Does NOT Exist Yet
 
-- [ ] Game board grid and pieces (RFC ready)
+- [x] Game board grid and pieces
 - [ ] Match detection / puzzle rules (RFC ready)
 - [ ] Board rendering UI (RFC ready)
 - [ ] Level select with real levels (RFC ready)
@@ -115,12 +117,9 @@ cd packages/echo_app && flutter run
 
 ## Next Up (Engine Phase)
 
-Review RFCs in order (see [sprints/CURRENT_SPRINT.md](sprints/CURRENT_SPRINT.md)), then implement:
-
-1. Board grid — [board-grid RFC](features/board-grid/RFC.md)
-2. Seeded RNG — [seeded-rng RFC](features/seeded-rng/RFC.md)
-3. Match rules pipeline — [match-rules RFC](features/match-rules/RFC.md)
-4. Echo board integration — [echo-board-integration RFC](features/echo-board-integration/RFC.md)
-5. Levels + objectives — [levels-and-objectives RFC](features/levels-and-objectives/RFC.md)
+1. Seeded RNG — [seeded-rng RFC](features/seeded-rng/RFC.md)
+2. Match rules pipeline — [match-rules RFC](features/match-rules/RFC.md)
+3. Echo board integration — [echo-board-integration RFC](features/echo-board-integration/RFC.md)
+4. Levels + objectives — [levels-and-objectives RFC](features/levels-and-objectives/RFC.md)
 
 See [backlog/MVP.md](backlog/MVP.md) and [vision/ROADMAP.md](vision/ROADMAP.md).
