@@ -6,8 +6,8 @@ class Board {
   const Board({
     required this.rows,
     required this.cols,
-    required List<List<Cell>> cells,
-  }) : cells = cells;
+    required this.cells,
+  });
 
   final int rows;
   final int cols;

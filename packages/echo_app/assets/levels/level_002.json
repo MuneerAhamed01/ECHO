@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "level_002",
+  "name": "Gentle Swap",
+  "grid": { "rows": 7, "cols": 7 },
+  "pieceColors": 5,
+  "echoDelayTurns": 3,
+  "moveLimit": 30,
+  "starThresholds": [500, 1000, 1500],
+  "seed": 102,
+  "initialBoard": null
+}

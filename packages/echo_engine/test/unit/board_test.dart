@@ -106,7 +106,7 @@ void main() {
   });
 
   group('GameSession board initialization', () {
-    test('start creates empty board from level dimensions', () {
+    test('start creates seeded board from level dimensions', () {
       final session = GameSession.start(
         const LevelDefinition(
           id: 'level-1',
@@ -114,6 +114,7 @@ void main() {
           rows: 7,
           cols: 6,
           moveLimit: 30,
+          seed: 42,
         ),
       );
 
@@ -125,7 +126,7 @@ void main() {
       expect(
         session.state.board
             .allCoordinates()
-            .every((coordinate) => session.state.board.cellAt(coordinate).isEmpty),
+            .every((coordinate) => session.state.board.cellAt(coordinate).isOccupied),
         isTrue,
       );
     });

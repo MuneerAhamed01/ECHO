@@ -1,11 +1,16 @@
 import 'package:echo_engine/echo_engine.dart';
 import 'package:test/test.dart';
 
+import 'test_boards.dart';
+
 void main() {
   group('EchoQueue', () {
     test('schedules echo at currentTurn + delayTurns', () {
       const queue = EchoQueue();
-      const action = TapAction(position: Coordinate(row: 0, col: 0));
+      const action = SwapAction(
+        from: Coordinate(row: 0, col: 0),
+        to: Coordinate(row: 0, col: 1),
+      );
 
       final updated = queue.schedule(
         action: action,
@@ -19,7 +24,10 @@ void main() {
     });
 
     test('drains echoes that trigger on the given turn', () {
-      const action = TapAction(position: Coordinate(row: 1, col: 1));
+      const action = SwapAction(
+        from: Coordinate(row: 1, col: 1),
+        to: Coordinate(row: 1, col: 2),
+      );
       const queue = EchoQueue(
         pending: [
           ScheduledEcho(
@@ -39,23 +47,23 @@ void main() {
 
   group('GameSession', () {
     test('emits EchoTriggered after delay turns', () {
+      final board = boardFromColors([
+        [PieceColor.green, PieceColor.red, PieceColor.red, PieceColor.blue],
+        [PieceColor.yellow, PieceColor.purple, PieceColor.orange, PieceColor.green],
+        [PieceColor.blue, PieceColor.yellow, PieceColor.purple, PieceColor.orange],
+      ]);
+
       final session = GameSession.start(
-        const LevelDefinition(
-          id: 'level-1',
-          name: 'Tutorial',
-          echoConfig: EchoConfig(delayTurns: 2),
-        ),
+        levelWithBoard(board: board, delayTurns: 1),
       );
 
-      session.apply(const TapAction(position: Coordinate(row: 0, col: 0)));
-      session.apply(const TapAction(position: Coordinate(row: 1, col: 1)));
+      session.apply(swap(0, 0, 0, 1));
 
-      final echoEvents =
-          session.events.whereType<EchoTriggered>().toList();
+      final echoEvents = session.events.whereType<EchoTriggered>().toList();
 
       expect(echoEvents, hasLength(1));
       expect(echoEvents.first.originalTurn, 0);
-      expect(echoEvents.first.turn, 2);
+      expect(echoEvents.first.turn, 1);
     });
   });
 }

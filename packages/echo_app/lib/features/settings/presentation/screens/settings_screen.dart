@@ -1,3 +1,4 @@
+import 'package:echo_app/features/settings/presentation/widgets/sound_toggle.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -8,11 +9,15 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
-      body: Center(
-        child: TextButton(
-          onPressed: () => context.go('/'),
-          child: const Text('Back to Home'),
-        ),
+      body: ListView(
+        children: [
+          const SoundToggle(),
+          ListTile(
+            title: const Text('Back to Home'),
+            leading: const Icon(Icons.home),
+            onTap: () => context.go('/'),
+          ),
+        ],
       ),
     );
   }

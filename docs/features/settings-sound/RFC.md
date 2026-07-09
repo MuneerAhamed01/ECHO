@@ -1,6 +1,6 @@
 # Settings Sound Toggle
 
-Status: Ready
+Status: Shipped
 Owner: Muneer Ahamed
 Created: 2026-07-09
 Layer: app

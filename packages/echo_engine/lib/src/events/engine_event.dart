@@ -31,3 +31,25 @@ final class EchoTriggered extends EngineEvent {
   final int turn;
   final int originalTurn;
 }
+
+final class EchoSkipped extends EngineEvent {
+  const EchoSkipped({
+    required this.action,
+    required this.turn,
+    required this.originalTurn,
+    required this.reason,
+  });
+
+  final PlayerAction action;
+  final int turn;
+  final int originalTurn;
+  final EchoSkipReason reason;
+}
+
+/// Why an echo replay could not be applied to the current board.
+enum EchoSkipReason {
+  outOfBounds,
+  notAdjacent,
+  noMatchCreated,
+  invalidAction,
+}

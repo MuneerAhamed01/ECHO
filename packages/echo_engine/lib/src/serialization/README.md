@@ -1,23 +1,16 @@
 # serialization/
 
 **Owner:** Engine / game logic  
-**Status:** Scaffolded (Phase 2+)
+**Status:** Implemented (level JSON)
 
 ## Purpose
 
-Versioned JSON serialization for save games, replays, and cloud sync payloads.
+JSON parsing for level definitions and future save/replay formats.
 
-## May contain
+## Contains
 
-- `GameState` / `LevelDefinition` serializers
-- Schema version constants and migration helpers
-
-## Must NOT contain
-
-- Flutter imports
-- File I/O (serialization only; storage lives in `echo_app` infrastructure)
+- `LevelLoader` in `level_json.dart`
 
 ## See also
 
-- [docs/architecture/ENGINE.md](../../../../docs/architecture/ENGINE.md)
-- [docs/architecture/FOLDER_STRUCTURE.md](../../../../docs/architecture/FOLDER_STRUCTURE.md)
+- [docs/features/levels-and-objectives/LEVEL_SCHEMA.md](../../../../docs/features/levels-and-objectives/LEVEL_SCHEMA.md)

@@ -1,4 +1,9 @@
 import 'package:echo_app/features/game/presentation/controllers/game_controller.dart';
+import 'package:echo_app/features/game/presentation/widgets/board_grid.dart';
+import 'package:echo_app/features/game/presentation/widgets/echo_indicator.dart';
+import 'package:echo_app/features/game/presentation/widgets/game_hud.dart';
+import 'package:echo_app/features/game/presentation/widgets/game_overlay.dart';
+import 'package:echo_app/theme/app_theme_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -11,28 +16,41 @@ class GameScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final gameState = ref.watch(gameControllerProvider(levelId));
+    final echoTheme = Theme.of(context).extension<EchoTheme>()!;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Level: $levelId'),
+        title: gameState.maybeWhen(
+          data: (state) => Text(state.levelName),
+          orElse: () => Text('Level: $levelId'),
+        ),
       ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+      body: gameState.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, _) => Center(child: Text('Failed to load level: $error')),
+        data: (state) => Stack(
           children: [
-            Text('Turn: ${gameState.turn}'),
-            Text('Pending echoes: ${gameState.pendingEchoCount}'),
-            const SizedBox(height: 24),
-            FilledButton(
-              onPressed: () =>
-                  ref.read(gameControllerProvider(levelId).notifier).submitTap(0, 0),
-              child: const Text('Submit Tap (0,0)'),
+            Padding(
+              padding: EdgeInsets.all(echoTheme.spacing.sm),
+              child: Column(
+                children: [
+                  GameHud(state: state),
+                  Expanded(
+                    child: BoardGrid(
+                      state: state,
+                      onCellTap: (row, col) => ref
+                          .read(gameControllerProvider(levelId).notifier)
+                          .onCellTap(row, col),
+                    ),
+                  ),
+                  EchoIndicator(state: state),
+                ],
+              ),
             ),
-            const SizedBox(height: 12),
-            FilledButton(
-              onPressed: () =>
-                  ref.read(gameControllerProvider(levelId).notifier).advanceEcho(),
-              child: const Text('Submit Another Move'),
+            GameOverlay(
+              state: state,
+              onRetry: () =>
+                  ref.read(gameControllerProvider(levelId).notifier).retryLevel(),
             ),
           ],
         ),

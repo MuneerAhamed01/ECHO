@@ -1,54 +1,130 @@
+import 'package:echo_app/di/providers.dart';
+import 'package:echo_app/features/game/presentation/models/game_view_state.dart';
 import 'package:echo_engine/echo_engine.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// UI projection of engine state for the game screen.
-class GameViewState {
-  const GameViewState({
-    required this.turn,
-    required this.pendingEchoCount,
-    required this.lastEvents,
-  });
-
-  final int turn;
-  final int pendingEchoCount;
-  final List<EngineEvent> lastEvents;
-
-  factory GameViewState.fromSession(GameSession session) {
-    return GameViewState(
-      turn: session.state.turn,
-      pendingEchoCount: session.state.echoQueue.pending.length,
-      lastEvents: List.of(session.events),
-    );
-  }
-}
-
 /// Bridges [GameSession] (engine) to Flutter UI state.
-class GameController extends AutoDisposeFamilyNotifier<GameViewState, String> {
+class GameController extends AutoDisposeFamilyAsyncNotifier<GameViewState, String> {
   late GameSession _session;
+  Coordinate? _selectedCell;
+  Set<Coordinate> _echoHighlight = {};
+  bool _echoPulse = false;
 
   @override
-  GameViewState build(String levelId) {
-    _session = GameSession.start(
-      LevelDefinition(id: levelId, name: 'Level $levelId'),
-    );
+  Future<GameViewState> build(String levelId) async {
+    final level = await ref.read(levelAssetRepositoryProvider).load(levelId);
+    _session = GameSession.start(level);
     ref.onDispose(_session.clearEvents);
-    return GameViewState.fromSession(_session);
+    return _projectState();
   }
 
-  void submitTap(int row, int col) {
-    _session.apply(TapAction(position: Coordinate(row: row, col: col)));
-    state = GameViewState.fromSession(_session);
-    _session.clearEvents();
+  Future<void> onCellTap(int row, int col) async {
+    if (!_session.state.phase.isPlaying) {
+      return;
+    }
+
+    final tapped = Coordinate(row: row, col: col);
+    final selected = _selectedCell;
+
+    if (selected == null) {
+      if (!_session.state.board.cellAt(tapped).isEmpty) {
+        _selectedCell = tapped;
+        _updateState();
+      }
+      return;
+    }
+
+    if (selected == tapped) {
+      _selectedCell = null;
+      _updateState();
+      return;
+    }
+
+    if (_session.state.board.areAdjacent(selected, tapped)) {
+      await _submitSwap(from: selected, to: tapped);
+      _selectedCell = null;
+      return;
+    }
+
+    if (!_session.state.board.cellAt(tapped).isEmpty) {
+      _selectedCell = tapped;
+      _updateState();
+    }
   }
 
-  void advanceEcho() {
-    _session.apply(
-      TapAction(position: Coordinate(row: state.turn % 5, col: 0)),
+  Future<void> _submitSwap({
+    required Coordinate from,
+    required Coordinate to,
+  }) async {
+    final boardBefore = _session.state.board;
+    _session.apply(SwapAction(from: from, to: to));
+
+    if (_session.events.isEmpty) {
+      return;
+    }
+
+    final boardAfter = _session.state.board;
+    _echoHighlight = coordinatesFromEvents(_session.events);
+    _echoPulse = _session.events.any((event) => event is EchoSkipped);
+
+    _updateState(
+      clearingCells: findClearedCells(boardBefore, boardAfter),
     );
-    state = GameViewState.fromSession(_session);
+
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+
+    if (_session.state.phase == GamePhase.won) {
+      await ref.read(saveProgressUseCaseProvider).call(
+            levelId: _session.level.id,
+            stars: ObjectiveEvaluator.starsForScore(
+              _session.state.score,
+              _session.level,
+            ),
+            score: _session.state.score,
+          );
+    }
+
     _session.clearEvents();
+    _echoHighlight = {};
+    _echoPulse = false;
+    _updateState();
+  }
+
+  Future<void> retryLevel() async {
+    _selectedCell = null;
+    _echoHighlight = {};
+    _echoPulse = false;
+    _session = GameSession.start(_session.level);
+    _updateState();
+  }
+
+  void _updateState({
+    Set<Coordinate>? clearingCells,
+  }) {
+    state = AsyncData(
+      GameViewState.fromSession(
+        _session,
+        selectedCell: _selectedCell,
+        echoHighlightCells: _echoHighlight,
+        clearingCells: clearingCells ?? const {},
+        isEchoPulse: _echoPulse,
+      ),
+    );
+  }
+
+  GameViewState _projectState() {
+    return GameViewState.fromSession(
+      _session,
+      selectedCell: _selectedCell,
+      echoHighlightCells: _echoHighlight,
+      isEchoPulse: _echoPulse,
+    );
   }
 }
 
-final gameControllerProvider = AutoDisposeNotifierProviderFamily<
+extension on GamePhase {
+  bool get isPlaying => this == GamePhase.playing;
+}
+
+final gameControllerProvider = AutoDisposeAsyncNotifierProviderFamily<
     GameController, GameViewState, String>(GameController.new);

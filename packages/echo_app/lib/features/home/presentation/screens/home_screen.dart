@@ -13,19 +13,19 @@ class HomeScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text(
-              'Foundation Ready',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            Text(
+              'Echo Puzzle',
+              style: Theme.of(context).textTheme.headlineMedium,
             ),
             const SizedBox(height: 8),
             Text(
-              'Engine is independent from Flutter UI',
+              'Plan ahead — your moves come back.',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 32),
             FilledButton(
-              onPressed: () => context.go('/play/level-1'),
-              child: const Text('Play Level 1'),
+              onPressed: () => context.go('/levels'),
+              child: const Text('Play'),
             ),
             const SizedBox(height: 12),
             TextButton(

@@ -15,7 +15,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Echo Puzzle'), findsOneWidget);
-    expect(find.text('Foundation Ready'), findsOneWidget);
+    expect(find.text('Echo Puzzle'), findsWidgets);
+    expect(find.text('Play'), findsOneWidget);
   });
 }

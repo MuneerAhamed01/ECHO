@@ -11,16 +11,16 @@ Copy [_template/RFC.md](_template/RFC.md) when starting a new feature.
 | Feature | Layer | Priority | Status | RFC |
 |---------|-------|----------|--------|-----|
 | Board grid | engine | P0 | Shipped | [board-grid/RFC.md](board-grid/RFC.md) |
-| Seeded RNG | engine | P0 | Ready | [seeded-rng/RFC.md](seeded-rng/RFC.md) |
-| Match rules | engine | P0 | Ready | [match-rules/RFC.md](match-rules/RFC.md) |
-| Echo board integration | engine | P0 | Ready | [echo-board-integration/RFC.md](echo-board-integration/RFC.md) |
-| Levels and objectives | engine | P0 | Ready | [levels-and-objectives/RFC.md](levels-and-objectives/RFC.md) |
-| Progress persistence | app | P0 | Ready | [progress-persistence/RFC.md](progress-persistence/RFC.md) |
-| Level select | app | P0 | Ready | [level-select/RFC.md](level-select/RFC.md) |
-| Game board UI | app | P0 | Ready | [game-board-ui/RFC.md](game-board-ui/RFC.md) |
-| Echo indicator UI | app | P0 | Ready | [echo-indicator-ui/RFC.md](echo-indicator-ui/RFC.md) |
-| Match animations | app | P1 | Ready | [match-animations/RFC.md](match-animations/RFC.md) |
-| Settings sound | app | P1 | Ready | [settings-sound/RFC.md](settings-sound/RFC.md) |
+| Seeded RNG | engine | P0 | Shipped | [seeded-rng/RFC.md](seeded-rng/RFC.md) |
+| Match rules | engine | P0 | Shipped | [match-rules/RFC.md](match-rules/RFC.md) |
+| Echo board integration | engine | P0 | Shipped | [echo-board-integration/RFC.md](echo-board-integration/RFC.md) |
+| Levels and objectives | engine | P0 | Shipped | [levels-and-objectives/RFC.md](levels-and-objectives/RFC.md) |
+| Progress persistence | app | P0 | Shipped | [progress-persistence/RFC.md](progress-persistence/RFC.md) |
+| Level select | app | P0 | Shipped | [level-select/RFC.md](level-select/RFC.md) |
+| Game board UI | app | P0 | Shipped | [game-board-ui/RFC.md](game-board-ui/RFC.md) |
+| Echo indicator UI | app | P0 | Shipped | [echo-indicator-ui/RFC.md](echo-indicator-ui/RFC.md) |
+| Match animations | app | P1 | Shipped | [match-animations/RFC.md](match-animations/RFC.md) |
+| Settings sound | app | P1 | Shipped | [settings-sound/RFC.md](settings-sound/RFC.md) |
 
 ## Schema docs
 
