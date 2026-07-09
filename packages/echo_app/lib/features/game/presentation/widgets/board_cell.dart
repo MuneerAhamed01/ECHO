@@ -1,7 +1,6 @@
 import 'package:echo_app/features/game/presentation/models/game_view_state.dart';
 import 'package:echo_app/theme/app_piece_colors.dart';
 import 'package:echo_app/theme/app_theme_extension.dart';
-import 'package:echo_engine/echo_engine.dart';
 import 'package:flutter/material.dart';
 
 /// Renders a single candy cell with selection, echo, and clear animations.

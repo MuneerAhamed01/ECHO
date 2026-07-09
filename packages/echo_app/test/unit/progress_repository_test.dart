@@ -2,7 +2,7 @@ import 'package:echo_app/features/progress/domain/game_progress.dart';
 import 'package:echo_app/features/progress/domain/level_progress.dart';
 import 'package:echo_app/features/progress/infrastructure/progress_repository.dart';
 import 'package:echo_app/infrastructure/storage/in_memory_storage.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('ProgressRepository', () {

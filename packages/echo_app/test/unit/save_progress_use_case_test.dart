@@ -1,7 +1,7 @@
 import 'package:echo_app/features/progress/application/save_progress_use_case.dart';
 import 'package:echo_app/features/progress/infrastructure/progress_repository.dart';
 import 'package:echo_app/infrastructure/storage/in_memory_storage.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('completing level 1 unlocks level 2 and stores best stars', () async {

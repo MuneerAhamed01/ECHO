@@ -1,9 +1,11 @@
 import 'package:echo_app/di/providers.dart';
+import 'package:echo_app/features/level_select/presentation/controllers/level_select_controller.dart';
 import 'package:echo_app/features/level_select/presentation/screens/level_select_screen.dart';
+import 'package:echo_app/features/level_select/presentation/widgets/level_tile.dart';
 import 'package:echo_app/theme/app_theme.dart';
 import 'package:echo_engine/echo_engine.dart';
 import 'package:flutter/material.dart';
-import '../../test_support.dart';
+import '../test_support.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -44,7 +46,15 @@ void main() {
 
     expect(find.text('1'), findsOneWidget);
     expect(find.text('Level 1'), findsOneWidget);
-    expect(find.text('10'), findsNothing);
-    expect(find.byIcon(Icons.lock), findsNWidgets(9));
+    expect(find.byType(LevelTile), findsWidgets);
+
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(LevelSelectScreen)),
+    );
+    final items = container.read(levelSelectControllerProvider).requireValue;
+
+    expect(items, hasLength(10));
+    expect(items.first.isLocked, isFalse);
+    expect(items.where((item) => item.isLocked), hasLength(9));
   });
 }

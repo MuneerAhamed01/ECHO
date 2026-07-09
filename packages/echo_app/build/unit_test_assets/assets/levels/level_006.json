@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "level_006",
+  "name": "Echo Timing",
+  "grid": { "rows": 8, "cols": 8 },
+  "pieceColors": 5,
+  "echoDelayTurns": 3,
+  "moveLimit": 25,
+  "starThresholds": [1000, 2000, 3000],
+  "seed": 106,
+  "initialBoard": null
+}

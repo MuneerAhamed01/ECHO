@@ -6,22 +6,17 @@ import 'test_boards.dart';
 void main() {
   group('Echo board integration', () {
     test('echo fires after delayTurns and replays the same swap', () {
-      final board = boardFromColors([
-        [PieceColor.green, PieceColor.red, PieceColor.red, PieceColor.blue],
-        [PieceColor.yellow, PieceColor.purple, PieceColor.orange, PieceColor.green],
-        [PieceColor.blue, PieceColor.yellow, PieceColor.purple, PieceColor.orange],
-      ]);
+      final session = GameSession.start(levelForEchoTests(delayTurns: 1));
 
-      final session = GameSession.start(
-        levelWithBoard(board: board, delayTurns: 1),
-      );
-
-      session.apply(swap(0, 0, 0, 1));
+      session.apply(validMatchSwap());
 
       final echoEvents = session.events.whereType<EchoTriggered>().toList();
 
       expect(echoEvents, hasLength(1));
-      expect(echoEvents.first.action, swap(0, 0, 0, 1));
+      final echoed = echoEvents.first.action as SwapAction;
+      final expected = validMatchSwap();
+      expect(echoed.from, expected.from);
+      expect(echoed.to, expected.to);
       expect(echoEvents.first.originalTurn, 0);
       expect(echoEvents.first.turn, 1);
     });
@@ -44,34 +39,20 @@ void main() {
     });
 
     test('echo replay does not schedule a new echo', () {
-      final board = boardFromColors([
-        [PieceColor.green, PieceColor.red, PieceColor.red, PieceColor.blue],
-        [PieceColor.yellow, PieceColor.purple, PieceColor.orange, PieceColor.green],
-        [PieceColor.blue, PieceColor.yellow, PieceColor.purple, PieceColor.orange],
-      ]);
+      final session = GameSession.start(levelForEchoTests(delayTurns: 1));
 
-      final session = GameSession.start(
-        levelWithBoard(board: board, delayTurns: 1),
-      );
-
-      session.apply(swap(0, 0, 0, 1));
+      session.apply(validMatchSwap());
 
       expect(session.state.echoQueue.pending, isEmpty);
       expect(session.events.whereType<EchoTriggered>(), hasLength(1));
     });
 
     test('move count unchanged after echo replay', () {
-      final board = boardFromColors([
-        [PieceColor.green, PieceColor.red, PieceColor.red, PieceColor.blue],
-        [PieceColor.yellow, PieceColor.purple, PieceColor.orange, PieceColor.green],
-        [PieceColor.blue, PieceColor.yellow, PieceColor.purple, PieceColor.orange],
-      ]);
-
       final session = GameSession.start(
-        levelWithBoard(board: board, delayTurns: 1, moveLimit: 10),
+        levelForEchoTests(delayTurns: 1, moveLimit: 10),
       );
 
-      session.apply(swap(0, 0, 0, 1));
+      session.apply(validMatchSwap());
 
       expect(session.state.movesRemaining, 9);
       expect(session.events.whereType<EchoTriggered>(), hasLength(1));

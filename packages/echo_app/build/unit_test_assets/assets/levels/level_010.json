@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "level_010",
+  "name": "Echo Master",
+  "grid": { "rows": 9, "cols": 9 },
+  "pieceColors": 6,
+  "echoDelayTurns": 2,
+  "moveLimit": 20,
+  "starThresholds": [1500, 3000, 5000],
+  "seed": 110,
+  "initialBoard": null
+}

@@ -6,16 +6,13 @@ import 'test_boards.dart';
 void main() {
   group('isValidSwap', () {
     test('accepts adjacent swaps that create a match', () {
-      final board = boardFromColors([
-        [PieceColor.green, PieceColor.red, PieceColor.red, PieceColor.blue],
-        [PieceColor.yellow, PieceColor.purple, PieceColor.orange, PieceColor.green],
-      ]);
+      final board = boardForMatchTests();
 
       expect(
         isValidSwap(
           board,
-          const Coordinate(row: 0, col: 0),
-          const Coordinate(row: 0, col: 1),
+          const Coordinate(row: 0, col: 2),
+          const Coordinate(row: 0, col: 3),
         ),
         isTrue,
       );

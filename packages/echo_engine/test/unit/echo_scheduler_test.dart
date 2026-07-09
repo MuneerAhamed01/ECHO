@@ -8,8 +8,8 @@ void main() {
     test('schedules echo at currentTurn + delayTurns', () {
       const queue = EchoQueue();
       const action = SwapAction(
-        from: Coordinate(row: 0, col: 0),
-        to: Coordinate(row: 0, col: 1),
+        from: Coordinate(row: 0, col: 2),
+        to: Coordinate(row: 0, col: 3),
       );
 
       final updated = queue.schedule(
@@ -47,17 +47,9 @@ void main() {
 
   group('GameSession', () {
     test('emits EchoTriggered after delay turns', () {
-      final board = boardFromColors([
-        [PieceColor.green, PieceColor.red, PieceColor.red, PieceColor.blue],
-        [PieceColor.yellow, PieceColor.purple, PieceColor.orange, PieceColor.green],
-        [PieceColor.blue, PieceColor.yellow, PieceColor.purple, PieceColor.orange],
-      ]);
+      final session = GameSession.start(levelForEchoTests(delayTurns: 1));
 
-      final session = GameSession.start(
-        levelWithBoard(board: board, delayTurns: 1),
-      );
-
-      session.apply(swap(0, 0, 0, 1));
+      session.apply(validMatchSwap());
 
       final echoEvents = session.events.whereType<EchoTriggered>().toList();
 

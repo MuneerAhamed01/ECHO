@@ -2,7 +2,7 @@ import 'package:echo_app/di/providers.dart';
 import 'package:echo_app/features/settings/presentation/screens/settings_screen.dart';
 import 'package:echo_app/infrastructure/audio/no_op_audio.dart';
 import 'package:echo_app/theme/app_theme.dart';
-import '../../test_support.dart';
+import '../test_support.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

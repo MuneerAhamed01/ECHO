@@ -1,6 +1,5 @@
 import '../core/board.dart';
 import '../echo/echo_config.dart';
-import '../state/game_phase.dart';
 
 /// Static definition of a playable level.
 class LevelDefinition {

@@ -1,4 +1,5 @@
 import 'package:echo_app/features/game/presentation/models/game_view_state.dart';
+import 'package:echo_app/features/game/presentation/widgets/board_cell.dart';
 import 'package:echo_app/features/game/presentation/widgets/board_grid.dart';
 import 'package:echo_app/theme/app_theme.dart';
 import 'package:echo_engine/echo_engine.dart';
@@ -46,6 +47,6 @@ void main() {
     );
 
     expect(find.byType(BoardGrid), findsOneWidget);
-    expect(tester.widget<GridView>(find.byType(GridView)).childCount, 64);
+    expect(find.byType(BoardCell), findsNWidgets(64));
   });
 }
