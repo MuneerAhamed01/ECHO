@@ -4,7 +4,10 @@ import 'package:echo_app/features/game/presentation/widgets/board_grid.dart';
 import 'package:echo_app/theme/app_theme.dart';
 import 'package:echo_engine/echo_engine.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../test_support.dart';
 
 GameViewState _mockState() {
   return GameViewState(
@@ -34,13 +37,17 @@ GameViewState _mockState() {
 
 void main() {
   testWidgets('board renders 8x8 grid from mock state', (tester) async {
+    final overrides = await createTestOverrides();
     await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.light,
-        home: Scaffold(
-          body: BoardGrid(
-            state: _mockState(),
-            onCellTap: (_, _) {},
+      ProviderScope(
+        overrides: overrides,
+        child: MaterialApp(
+          theme: AppTheme.light,
+          home: Scaffold(
+            body: BoardGrid(
+              state: _mockState(),
+              onCellTap: (_, _) {},
+            ),
           ),
         ),
       ),

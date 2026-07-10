@@ -25,12 +25,14 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Sound Effects'), findsOneWidget);
-    expect(find.byType(SwitchListTile), findsOneWidget);
+    expect(find.byType(SwitchListTile), findsNWidgets(3));
 
-    await tester.tap(find.byType(Switch));
+    await tester.tap(find.byType(Switch).first);
     await tester.pumpAndSettle();
 
-    final switchTile = tester.widget<SwitchListTile>(find.byType(SwitchListTile));
+    final switchTile = tester.widget<SwitchListTile>(
+      find.byType(SwitchListTile).first,
+    );
     expect(switchTile.value, isFalse);
   });
 }

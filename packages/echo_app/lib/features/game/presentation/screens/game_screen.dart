@@ -1,8 +1,10 @@
 import 'package:echo_app/features/game/presentation/controllers/game_controller.dart';
 import 'package:echo_app/features/game/presentation/widgets/board_grid.dart';
 import 'package:echo_app/features/game/presentation/widgets/echo_indicator.dart';
+import 'package:echo_app/features/game/presentation/widgets/echo_queue_panel.dart';
 import 'package:echo_app/features/game/presentation/widgets/game_hud.dart';
 import 'package:echo_app/features/game/presentation/widgets/game_overlay.dart';
+import 'package:echo_app/features/game/presentation/widgets/powerup_bar.dart';
 import 'package:echo_app/theme/app_theme_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -27,7 +29,8 @@ class GameScreen extends ConsumerWidget {
       ),
       body: gameState.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, _) => Center(child: Text('Failed to load level: $error')),
+        error: (error, _) =>
+            Center(child: Text('Failed to load level: $error')),
         data: (state) => Stack(
           children: [
             Padding(
@@ -35,6 +38,7 @@ class GameScreen extends ConsumerWidget {
               child: Column(
                 children: [
                   GameHud(state: state),
+                  EchoQueuePanel(items: state.echoQueueItems),
                   Expanded(
                     child: BoardGrid(
                       state: state,
@@ -44,13 +48,15 @@ class GameScreen extends ConsumerWidget {
                     ),
                   ),
                   EchoIndicator(state: state),
+                  PowerupBar(levelId: levelId),
                 ],
               ),
             ),
             GameOverlay(
               state: state,
-              onRetry: () =>
-                  ref.read(gameControllerProvider(levelId).notifier).retryLevel(),
+              onRetry: () => ref
+                  .read(gameControllerProvider(levelId).notifier)
+                  .retryLevel(),
             ),
           ],
         ),

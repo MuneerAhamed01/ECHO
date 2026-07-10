@@ -51,3 +51,6 @@ app.*.map.json
 
 # FVM Version Cache
 .fvm/
+
+# Ignore build folders within the packages directory
+/packages/*/build/

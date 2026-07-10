@@ -21,9 +21,18 @@ class BoardGenerator {
         final position = Coordinate(row: row, col: col);
         if (updated.cellAt(position).isEmpty) {
           final color = _pickColor(availableColors);
+          final existing = updated.cellAt(position);
+          // Don't refill cells blocked by gravity obstacles without a piece slot.
+          if (existing.blocksGravity && existing.obstacle != null) {
+            continue;
+          }
           updated = updated.withCell(
             position,
-            Cell(piece: Piece(color: color)),
+            Cell(
+              piece: Piece(color: color),
+              obstacle: existing.obstacle,
+              portal: existing.portal,
+            ),
           );
         }
       }

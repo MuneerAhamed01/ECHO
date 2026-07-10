@@ -51,7 +51,7 @@ void main() {
     final container = ProviderScope.containerOf(
       tester.element(find.byType(LevelSelectScreen)),
     );
-    final items = container.read(levelSelectControllerProvider).requireValue;
+    final items = container.read(levelSelectControllerProvider(null)).requireValue;
 
     expect(items, hasLength(10));
     expect(items.first.isLocked, isFalse);

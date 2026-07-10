@@ -2,47 +2,36 @@
 
 > **Update this file after every meaningful change.**
 
-Last updated: Phase 4 RFCs drafted (2026-07-09)
+Last updated: Phase 4 gameplay implementation (2026-07-10)
 
 ## Phase
 
-**MVP Slice** — Core gameplay loop playable end-to-end. Polish and store prep next (Phase 4).
+**Phase 4 — Gameplay Improvement** — Core depth through expansion RFCs implemented. Phase 5 infrastructure remains holdable.
 
 ## What Exists
 
 ### echo_engine (Pure Dart)
-- [x] Full match-3 + Echo engine (board, rules, RNG, levels, objectives)
-- [x] Comprehensive unit tests
+- [x] Match-3 + Echo engine with combo scoring (MR-001)
+- [x] `ScoreAwarded` events; echo matches award full score (MR-003)
+- [x] Multi-objective system (reach score, collect, clear obstacle, trigger echoes, survive)
+- [x] Obstacles: ice, crate, stone
+- [x] Special tiles: line, bomb, cross, rainbow; hammer/shuffle/extra-move actions
+- [x] Portals (board mechanics v1)
+- [x] World catalog types; daily seed; endless mode factory; replay log
+- [x] ADR-0005 variable echo delay accepted
 
 ### echo_app (Flutter)
-- [x] Level select with unlock + stars (`/levels`)
-- [x] Game board UI (grid, HUD, tap-to-swap input, win/lose overlay)
-- [x] Echo indicator (pending count + replay highlight)
-- [x] Match animations (clear scale/fade, selection, echo glow)
-- [x] Settings sound toggle (persisted, `AudioPort` stub)
-- [x] Progress persistence on level win
-- [x] 10 level JSON assets
-- [x] Widget + unit tests for new features
+- [x] Combo HUD, objective chips, echo queue panel, powerup bar
+- [x] Color-blind patterns + move confirmation settings
+- [x] World map (10×10 campaign); procedural levels 011–100
+- [x] Missions/achievements, shop/coins, stats, daily, endless entry points
+- [x] Obstacle/special/portal cell rendering
 
-### All MVP Feature RFCs
-- [x] Shipped: all 11 MVP RFCs (engine + app)
+### Phase 4 RFCs
+- [x] RFC-001 through RFC-013 implemented (Draft→Ready/Shipped in docs)
 
-### Phase 4+ RFCs (Draft — not implemented)
-- [ ] [Firestore preparation](../features/firestore-preparation/RFC.md)
-- [ ] [Authentication](../features/authentication/RFC.md)
-- [ ] [Onboarding & tutorial](../features/onboarding-tutorial/RFC.md)
-- [ ] [Dashboard](../features/dashboard/RFC.md)
-- [ ] [Sound effects](../features/sound-effects/RFC.md)
-- [ ] [Swap action feedback](../features/swap-action-feedback/RFC.md)
-- Plan: [PHASE4_FEATURE_PLAN.md](../features/PHASE4_FEATURE_PLAN.md)
-- ADR: [0004-firebase-auth-firestore.md](../decisions/0004-firebase-auth-firestore.md) (Draft)
-
-## What Does NOT Exist Yet
-
-- [ ] Real audio assets (SFX/music) — `NoOpAudio` stub only
-- [ ] Production Firebase (`flutterfire configure`)
-- [ ] Store assets, privacy policy, TestFlight/Play submission
-- [ ] Tutorial / onboarding for Echo mechanic (RFC drafted)
+### Phase 5 (holdable)
+- Unchanged — Firebase, auth, real SFX, store prep
 
 ## How to Run
 
@@ -52,8 +41,10 @@ melos run test
 cd packages/echo_app && flutter run
 ```
 
-Flow: Home → Play → Level Select → pick level → play board → win saves progress.
+Flow: Home → Campaign → World → Level → play (powerups, echo queue, objectives).
 
-## Next Up (Phase 4 — Polish & Store Prep)
+## Next Up
 
-See [vision/ROADMAP.md](vision/ROADMAP.md) and [backlog/MVP.md](backlog/MVP.md).
+- Handcraft remaining level JSON (beyond procedural stubs)
+- Art polish for obstacles/specials
+- Phase 5 when ready

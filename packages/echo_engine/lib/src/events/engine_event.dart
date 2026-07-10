@@ -46,6 +46,19 @@ final class EchoSkipped extends EngineEvent {
   final EchoSkipReason reason;
 }
 
+/// Points awarded for one or more match clears in a cascade step.
+final class ScoreAwarded extends EngineEvent {
+  const ScoreAwarded({
+    required this.points,
+    required this.cascadeStep,
+    required this.multiplier,
+  });
+
+  final int points;
+  final int cascadeStep;
+  final double multiplier;
+}
+
 /// Why an echo replay could not be applied to the current board.
 enum EchoSkipReason {
   outOfBounds,

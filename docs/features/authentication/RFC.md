@@ -5,7 +5,7 @@ Owner: Muneer Ahamed
 Created: 2026-07-09
 Layer: app
 Priority: P0
-Phase: 5 (foundation)
+Phase: 5 (holdable)
 
 ## Problem
 

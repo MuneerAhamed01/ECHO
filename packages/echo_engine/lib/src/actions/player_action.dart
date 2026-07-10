@@ -1,9 +1,6 @@
 import '../core/coordinate.dart';
 
 /// A player intent submitted to the engine.
-///
-/// The engine normalizes and applies actions. The Echo system replays
-/// scheduled actions after [EchoConfig.delayTurns].
 sealed class PlayerAction {
   const PlayerAction();
 }
@@ -16,9 +13,19 @@ final class SwapAction extends PlayerAction {
   final Coordinate to;
 }
 
-/// Tap a single cell (future: powerups, special tiles).
+/// Tap a single cell — hammer / activate special (RFC-006).
 final class TapAction extends PlayerAction {
   const TapAction({required this.position});
 
   final Coordinate position;
+}
+
+/// Shuffle the board (RFC-006 powerup).
+final class ShuffleAction extends PlayerAction {
+  const ShuffleAction();
+}
+
+/// Grant one extra move (RFC-006 powerup).
+final class ExtraMoveAction extends PlayerAction {
+  const ExtraMoveAction();
 }

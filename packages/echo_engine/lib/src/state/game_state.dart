@@ -1,4 +1,5 @@
 import '../core/board.dart';
+import '../core/piece_color.dart';
 import '../echo/echo_config.dart';
 import '../echo/echo_queue.dart';
 import 'game_phase.dart';
@@ -14,6 +15,11 @@ class GameState {
     required this.score,
     required this.movesRemaining,
     required this.phase,
+    this.comboMultiplierStep = 0,
+    this.highestComboThisMove = 0,
+    this.echoesTriggered = 0,
+    this.collectedByColor = const {},
+    this.obstaclesCleared = const {},
   });
 
   final String levelId;
@@ -24,6 +30,11 @@ class GameState {
   final int score;
   final int movesRemaining;
   final GamePhase phase;
+  final int comboMultiplierStep;
+  final int highestComboThisMove;
+  final int echoesTriggered;
+  final Map<PieceColor, int> collectedByColor;
+  final Map<String, int> obstaclesCleared;
 
   GameState copyWith({
     String? levelId,
@@ -34,6 +45,11 @@ class GameState {
     int? score,
     int? movesRemaining,
     GamePhase? phase,
+    int? comboMultiplierStep,
+    int? highestComboThisMove,
+    int? echoesTriggered,
+    Map<PieceColor, int>? collectedByColor,
+    Map<String, int>? obstaclesCleared,
   }) {
     return GameState(
       levelId: levelId ?? this.levelId,
@@ -44,6 +60,11 @@ class GameState {
       score: score ?? this.score,
       movesRemaining: movesRemaining ?? this.movesRemaining,
       phase: phase ?? this.phase,
+      comboMultiplierStep: comboMultiplierStep ?? this.comboMultiplierStep,
+      highestComboThisMove: highestComboThisMove ?? this.highestComboThisMove,
+      echoesTriggered: echoesTriggered ?? this.echoesTriggered,
+      collectedByColor: collectedByColor ?? this.collectedByColor,
+      obstaclesCleared: obstaclesCleared ?? this.obstaclesCleared,
     );
   }
 }

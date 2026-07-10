@@ -8,6 +8,10 @@ bool isValidSwap(Board board, Coordinate a, Coordinate b) {
     return false;
   }
 
+  if (board.cellAt(a).blocksSwap || board.cellAt(b).blocksSwap) {
+    return false;
+  }
+
   final swapped = board.withSwapped(a, b);
   return findMatches(swapped).isNotEmpty;
 }

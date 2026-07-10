@@ -1,15 +1,6 @@
-/// Bundled MVP level ids in play order.
-const kLevelCatalogIds = <String>[
-  'level_001',
-  'level_002',
-  'level_003',
-  'level_004',
-  'level_005',
-  'level_006',
-  'level_007',
-  'level_008',
-  'level_009',
-  'level_010',
+/// Bundled + campaign level ids (RFC-007: 10 worlds × 10 levels).
+final kLevelCatalogIds = <String>[
+  for (var i = 1; i <= 100; i++) 'level_${i.toString().padLeft(3, '0')}',
 ];
 
 int levelNumberFromId(String levelId) {
@@ -18,4 +9,10 @@ int levelNumberFromId(String levelId) {
     throw FormatException('Unknown level id: $levelId');
   }
   return index + 1;
+}
+
+/// World id for a level number 1–100.
+String worldIdForLevelNumber(int levelNumber) {
+  final world = ((levelNumber - 1) ~/ 10) + 1;
+  return 'world_${world.toString().padLeft(2, '0')}';
 }

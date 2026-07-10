@@ -85,7 +85,9 @@ class Board {
     final cellA = cellAt(a);
     final cellB = cellAt(b);
 
-    return withCell(a, cellB).withCell(b, cellA);
+    // Swap pieces only; keep obstacles/portals anchored to cells.
+    return withCell(a, cellA.withPiece(cellB.piece))
+        .withCell(b, cellB.withPiece(cellA.piece));
   }
 
   bool isInBounds(Coordinate position) {

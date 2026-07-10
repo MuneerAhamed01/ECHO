@@ -8,6 +8,7 @@ Architecture Decision Records (ADRs).
 | [0002-flutter-infrastructure.md](0002-flutter-infrastructure.md) | Flutter infrastructure stack |
 | [0003-echo-on-board-behavior.md](0003-echo-on-board-behavior.md) | Echo replay behavior on board (skip illegal, no chains) |
 | [0004-firebase-auth-firestore.md](0004-firebase-auth-firestore.md) | Firebase Auth + Firestore foundation (Draft) |
+| [0005-variable-echo-delay.md](0005-variable-echo-delay.md) | Variable Echo delay per level (Accepted) |
 
 ## When to write an ADR
 

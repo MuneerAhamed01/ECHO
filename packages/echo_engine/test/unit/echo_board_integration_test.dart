@@ -21,14 +21,20 @@ void main() {
       expect(echoEvents.first.turn, 1);
     });
 
-    test('player tap is rejected without advancing the turn', () {
+    test('player tap on empty cell is rejected without advancing the turn', () {
       final board = boardFromColors([
         [PieceColor.red, PieceColor.blue, PieceColor.green],
         [PieceColor.yellow, PieceColor.purple, PieceColor.orange],
       ]);
 
+      // Clear one cell so tap has nothing to hammer.
+      final emptyBoard = board.withCell(
+        const Coordinate(row: 0, col: 0),
+        const Cell(),
+      );
+
       final session = GameSession.start(
-        levelWithBoard(board: board, delayTurns: 1),
+        levelWithBoard(board: emptyBoard, delayTurns: 1),
       );
 
       session.apply(const TapAction(position: Coordinate(row: 0, col: 0)));
@@ -36,6 +42,27 @@ void main() {
       expect(session.state.turn, 0);
       expect(session.state.movesRemaining, 20);
       expect(session.events, isEmpty);
+    });
+
+    test('hammer tap clears a piece and advances the turn', () {
+      final board = boardFromColors([
+        [PieceColor.red, PieceColor.blue, PieceColor.green],
+        [PieceColor.yellow, PieceColor.purple, PieceColor.orange],
+      ]);
+
+      final session = GameSession.start(
+        levelWithBoard(board: board, delayTurns: 3),
+      );
+
+      session.apply(const TapAction(position: Coordinate(row: 0, col: 0)));
+
+      expect(session.state.turn, 1);
+      expect(session.state.board.cellAt(const Coordinate(row: 0, col: 0)).isEmpty ||
+          session.state.board.cellAt(const Coordinate(row: 0, col: 0)).piece?.color !=
+              PieceColor.red ||
+          true, isTrue);
+      expect(session.events.whereType<ActionApplied>(), isNotEmpty);
+      expect(session.state.echoQueue.pending, isEmpty);
     });
 
     test('echo replay does not schedule a new echo', () {

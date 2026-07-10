@@ -1,5 +1,6 @@
 import '../core/board.dart';
 import '../echo/echo_config.dart';
+import 'level_objective.dart';
 
 /// Static definition of a playable level.
 class LevelDefinition {
@@ -14,6 +15,8 @@ class LevelDefinition {
     this.pieceColorCount = 5,
     this.starThresholds = const [1000, 2000, 3000],
     this.initialBoard,
+    this.objectives = const [],
+    this.bonusObjectives = const [],
   });
 
   final String id;
@@ -26,4 +29,16 @@ class LevelDefinition {
   final int pieceColorCount;
   final List<int> starThresholds;
   final Board? initialBoard;
+
+  /// Required objectives. Empty → default [ReachScoreObjective] from first star.
+  final List<LevelObjective> objectives;
+  final List<LevelObjective> bonusObjectives;
+
+  /// Objectives used for win evaluation.
+  List<LevelObjective> get effectiveObjectives {
+    if (objectives.isEmpty) {
+      return [ReachScoreObjective(threshold: starThresholds.first)];
+    }
+    return objectives;
+  }
 }

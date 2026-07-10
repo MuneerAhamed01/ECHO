@@ -7,6 +7,7 @@ import '../levels/objective_evaluator.dart';
 import '../rng/board_generator.dart';
 import '../rng/seeded_random.dart';
 import '../rules/action_applier.dart';
+import '../rules/rules_pipeline.dart';
 import '../state/game_phase.dart';
 import '../state/game_state.dart';
 
@@ -73,29 +74,53 @@ class GameSession {
       return;
     }
 
+    _emitScoreEvents(result.rulesResult!);
+
     _state = result.state!.copyWith(
       phase: ObjectiveEvaluator.evaluateAfterPlayerMove(
         score: result.state!.score,
         movesRemaining: result.state!.movesRemaining,
         level: _level,
+        state: result.state!,
       ),
     );
 
     _events.add(ActionApplied(action: action, turn: turn));
 
-    final updatedQueue = _state.echoQueue.schedule(
-      action: action,
-      currentTurn: turn,
-      delayTurns: _state.echoConfig.delayTurns,
-    );
+    // Only swaps schedule Echo replays (ADR-0003). Powerups do not.
+    if (action is SwapAction) {
+      final updatedQueue = _state.echoQueue.schedule(
+        action: action,
+        currentTurn: turn,
+        delayTurns: _state.echoConfig.delayTurns,
+      );
 
-    _state = _state.copyWith(
-      turn: turn + 1,
-      echoQueue: updatedQueue,
-    );
+      _state = _state.copyWith(
+        turn: turn + 1,
+        echoQueue: updatedQueue,
+        comboMultiplierStep: 0,
+      );
+    } else {
+      _state = _state.copyWith(
+        turn: turn + 1,
+        comboMultiplierStep: 0,
+      );
+    }
 
     _events.add(TurnAdvanced(turn: _state.turn));
     _processEchoesForCurrentTurn();
+  }
+
+  void _emitScoreEvents(RulesResult rules) {
+    for (final step in rules.scoreSteps) {
+      _events.add(
+        ScoreAwarded(
+          points: step.points,
+          cascadeStep: step.cascadeStep,
+          multiplier: step.multiplier,
+        ),
+      );
+    }
   }
 
   void _processEchoesForCurrentTurn() {
@@ -114,7 +139,10 @@ class GameSession {
       );
 
       if (result.applied) {
-        _state = result.state!;
+        _emitScoreEvents(result.rulesResult!);
+        _state = result.state!.copyWith(
+          echoesTriggered: _state.echoesTriggered + 1,
+        );
         _events.add(
           EchoTriggered(
             action: echo.action,

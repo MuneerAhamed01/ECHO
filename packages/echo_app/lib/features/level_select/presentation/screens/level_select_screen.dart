@@ -7,24 +7,27 @@ import 'package:go_router/go_router.dart';
 
 /// Grid of playable levels with unlock and star state.
 class LevelSelectScreen extends ConsumerWidget {
-  const LevelSelectScreen({super.key});
+  const LevelSelectScreen({super.key, this.worldId});
+
+  final String? worldId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final levels = ref.watch(levelSelectControllerProvider);
+    final levels = ref.watch(levelSelectControllerProvider(worldId));
     final echoTheme = Theme.of(context).extension<EchoTheme>()!;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Select Level'),
+        title: Text(worldId == null ? 'Select Level' : 'World Levels'),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.go('/'),
+          onPressed: () => context.go('/worlds'),
         ),
       ),
       body: levels.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, _) => Center(child: Text('Failed to load levels: $error')),
+        error: (error, _) =>
+            Center(child: Text('Failed to load levels: $error')),
         data: (items) => Padding(
           padding: EdgeInsets.all(echoTheme.spacing.md),
           child: GridView.builder(
