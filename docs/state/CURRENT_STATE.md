@@ -2,17 +2,18 @@
 
 > **Update this file after every meaningful change.**
 
-Last updated: Crystal Echo Universe design guideline (2026-07-10)
+Last updated: Crystal Echo board chrome RFC (2026-07-10)
 
 ## Phase
 
-**Phase 4 — Gameplay Improvement** — Core depth through expansion RFCs implemented. Phase 5 infrastructure remains holdable.
+**Phase 4 — Gameplay Improvement** — Core depth through expansion RFCs implemented. Phase 5 infrastructure remains holdable. Crystal Echo visual polish RFCs in draft.
 
 ## Design direction
 
 - **Adopted:** [Crystal Echo Universe](../design/CRYSTAL_ECHO_UNIVERSE.md) — energy crystals, glassmorphism, cyan/purple glow (not candy)
 - Tokens & asset naming: [DESIGN_SYSTEM.md](../design/DESIGN_SYSTEM.md), [ASSETS.md](../design/ASSETS.md)
 - App still uses placeholder colored circles/glyphs until art assets are wired (docs only so far)
+- **Draft RFC:** [Crystal Echo Board Chrome](../features/crystal-echo-board-chrome/RFC.md) — app-only frame / wells / intersection glow / pedestal; engine grid size unchanged
 
 ## What Exists
 
@@ -51,6 +52,7 @@ Flow: Home → Campaign → World → Level → play (powerups, echo queue, obje
 
 ## Next Up
 
+- Approve & implement [crystal-echo-board-chrome](../features/crystal-echo-board-chrome/RFC.md) (app presentation)
 - Handcraft remaining level JSON (beyond procedural stubs)
 - Crystal Echo art polish (P0 sprites → `BoardCell`; backgrounds; specials/obstacles)
 - Phase 5 when ready

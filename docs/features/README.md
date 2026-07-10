@@ -44,6 +44,12 @@ Master plan: [phase4/PHASE4_GAMEPLAY_PLAN.md](phase4/PHASE4_GAMEPLAY_PLAN.md)
 
 Taxonomy reference: [phase4/GAMEPLAY_FEATURE_TAXONOMY.md](phase4/GAMEPLAY_FEATURE_TAXONOMY.md)
 
+## Crystal Echo — Visual Polish (Draft)
+
+| Feature | Layer | Priority | Status | RFC |
+|---------|-------|----------|--------|-----|
+| Board chrome (frame, wells, glow dots, pedestal) | app | P0 | Draft | [crystal-echo-board-chrome/RFC.md](crystal-echo-board-chrome/RFC.md) |
+
 ## Phase 5 — Infrastructure & Polish (Draft, holdable)
 
 Plan: [PHASE5_INFRASTRUCTURE_PLAN.md](PHASE5_INFRASTRUCTURE_PLAN.md)
