@@ -59,6 +59,7 @@
 
 | Document | Purpose |
 |----------|---------|
+| [CRYSTAL_ECHO_UNIVERSE.md](design/CRYSTAL_ECHO_UNIVERSE.md) | Adopted art direction (crystals, not candy) |
 | [DESIGN_SYSTEM.md](design/DESIGN_SYSTEM.md) | Colors, typography, tokens |
 | [ASSETS.md](design/ASSETS.md) | Asset conventions |
 
