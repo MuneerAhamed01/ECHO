@@ -1,0 +1,53 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "echo_app (dev)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "packages/echo_app",
+      "program": "lib/main.dart",
+      "toolArgs": [
+        "--dart-define=APP_ENV=dev",
+        "--dart-define=ENABLE_FIREBASE=false"
+      ]
+    },
+    {
+      "name": "echo_app (staging + Firebase)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "packages/echo_app",
+      "program": "lib/main.dart",
+      "toolArgs": [
+        "--dart-define=APP_ENV=staging",
+        "--dart-define=ENABLE_FIREBASE=true"
+      ]
+    },
+    {
+      "name": "echo_app (profile)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "packages/echo_app",
+      "program": "lib/main.dart",
+      "flutterMode": "profile",
+      "toolArgs": [
+        "--dart-define=APP_ENV=dev",
+        "--dart-define=ENABLE_FIREBASE=false"
+      ]
+    },
+    {
+      "name": "echo_engine: all tests",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "packages/echo_engine",
+      "program": "test/"
+    },
+    {
+      "name": "echo_app: all tests",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "packages/echo_app",
+      "program": "test/"
+    }
+  ]
+}

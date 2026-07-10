@@ -42,6 +42,31 @@ Copy [_template/RFC.md](_template/RFC.md) when starting a new feature.
 3. progress-persistence → level-select → game-board-ui → echo-indicator-ui
 4. match-animations → settings-sound (P1)
 
+## Phase 4+ Feature RFCs (Draft)
+
+Master plan: [PHASE4_FEATURE_PLAN.md](PHASE4_FEATURE_PLAN.md)
+
+| Feature | Layer | Priority | Status | RFC |
+|---------|-------|----------|--------|-----|
+| Firestore preparation | app | P0 | Draft | [firestore-preparation/RFC.md](firestore-preparation/RFC.md) |
+| Authentication | app | P0 | Draft | [authentication/RFC.md](authentication/RFC.md) |
+| Onboarding & tutorial | app | P0 | Draft | [onboarding-tutorial/RFC.md](onboarding-tutorial/RFC.md) |
+| Dashboard (home hub) | app | P1 | Draft | [dashboard/RFC.md](dashboard/RFC.md) |
+| Sound effects (real audio) | app | P1 | Draft | [sound-effects/RFC.md](sound-effects/RFC.md) |
+| Swap action feedback | app | P1 | Draft | [swap-action-feedback/RFC.md](swap-action-feedback/RFC.md) |
+
+### Schema docs (Phase 4+)
+
+| Doc | Feature |
+|-----|---------|
+| [FIRESTORE_SCHEMA.md](firestore-preparation/FIRESTORE_SCHEMA.md) | Firestore document shapes |
+
+### ADR dependency (Phase 4+)
+
+| ADR | Required by |
+|-----|-------------|
+| [0004-firebase-auth-firestore.md](../decisions/0004-firebase-auth-firestore.md) | firestore-preparation, authentication |
+
 ## Rules
 
 - RFC required before engine or UI implementation

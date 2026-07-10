@@ -2,7 +2,7 @@
 
 > **Update this file after every meaningful change.**
 
-Last updated: MVP app slice complete (2026-07-09)
+Last updated: Phase 4 RFCs drafted (2026-07-09)
 
 ## Phase
 
@@ -27,12 +27,22 @@ Last updated: MVP app slice complete (2026-07-09)
 ### All MVP Feature RFCs
 - [x] Shipped: all 11 MVP RFCs (engine + app)
 
+### Phase 4+ RFCs (Draft — not implemented)
+- [ ] [Firestore preparation](../features/firestore-preparation/RFC.md)
+- [ ] [Authentication](../features/authentication/RFC.md)
+- [ ] [Onboarding & tutorial](../features/onboarding-tutorial/RFC.md)
+- [ ] [Dashboard](../features/dashboard/RFC.md)
+- [ ] [Sound effects](../features/sound-effects/RFC.md)
+- [ ] [Swap action feedback](../features/swap-action-feedback/RFC.md)
+- Plan: [PHASE4_FEATURE_PLAN.md](../features/PHASE4_FEATURE_PLAN.md)
+- ADR: [0004-firebase-auth-firestore.md](../decisions/0004-firebase-auth-firestore.md) (Draft)
+
 ## What Does NOT Exist Yet
 
 - [ ] Real audio assets (SFX/music) — `NoOpAudio` stub only
 - [ ] Production Firebase (`flutterfire configure`)
 - [ ] Store assets, privacy policy, TestFlight/Play submission
-- [ ] Tutorial / onboarding for Echo mechanic
+- [ ] Tutorial / onboarding for Echo mechanic (RFC drafted)
 
 ## How to Run
 
